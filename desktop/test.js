@@ -11,6 +11,11 @@ async function ac(veri,arg=[]){fs.mkdirSync(p.join(T,veri),{recursive:true});
  const g=await a.firstWindow();g.on('pageerror',e=>ok('sayfa hatası',false,e.message));g.on('console',m=>{if(m.type()==='error')console.log('   konsol:',m.text().slice(0,200))});await g.reload();await bek(2500);return{a,g}}
 const giris=async(g,u)=>{await g.fill('#lu',u);await g.fill('#lp','12345678');await g.click('#lf button');await bek(1500)};
 (async()=>{
+ // gerçek sunucu: yalnızca GitHub'daki Windows makinesinde, taklit devreye girmeden önce
+ {const a=await _electron.launch({executablePath:exe||require('electron'),args:[...(exe?[]:[__dirname]),...(process.platform==='linux'?['--no-sandbox']:[])],env:{...process.env,VA_TEST:p.join(T,'gercek')}}),g=await a.firstWindow();await bek(5000);
+  const ua=await g.evaluate(()=>navigator.userAgent);ok('kimlik bilgisi düz harf',/^[\x20-\x7e]+$/.test(ua)&&/VaryantAtolyesi|varyant-atolyesi/i.test(ua),ua.slice(-90));
+  if(exe){ok('gerçek sunucu cevap verdi',await g.isVisible('#lb'),await g.innerText('#lm'));await g.fill('#lu','yok-boyle-biri');await g.fill('#lp','yanlis-sifre');await g.click('#lf button');await bek(4000);ok('gerçek sunucu yanlış girişi reddetti',/yanlış/.test(await g.innerText('#lm')),await g.innerText('#lm'))}
+  else{await bek(1000);ok('tekrar dene düğmesi',await g.getByRole('button',{name:'Tekrar dene'}).isVisible());if(process.env.EKRAN)await g.screenshot({path:process.env.EKRAN+'.lg.png'})}await a.close()}
  let{a,g}=await ac('pc1');ok('tarayıcısız açıldı',g.url().startsWith('app://'),await g.innerText('#ver'));ok('şifre soruyor',await g.isVisible('#lg'));
  await giris(g,'melike');ok('giriş',!await g.isVisible('#lg'));
  await g.click('#aro');await bek(300);await g.getByRole('button',{name:'Stüdyo klasörünü seç'}).click();await bek(1500);ok('ortak klasör kuruldu',fs.existsSync(p.join(K,'studyo.json')));await g.click('#arx');

@@ -1,6 +1,8 @@
 const{app,BrowserWindow,Menu,protocol,ipcMain,dialog,shell,session}=require('electron'),fs=require('fs/promises'),path=require('path'),crypto=require('crypto');
 const TEST=process.env.VA_TEST||'';if(TEST)app.setPath('userData',path.join(TEST,'veri'));
 let win=null,bekleyen=null;const W=path.join(__dirname,'www'),HOST='app://varyant/';
+// sunucu, tarayıcı kimliğinde ASCII dışı harf (Atölyesi) olunca 500 döndürüyor
+app.userAgentFallback=app.userAgentFallback.replace(/[^\x20-\x7e]/g,'').replace(/VaryantAt\S*\//,'VaryantAtolyesi/');
 protocol.registerSchemesAsPrivileged([{scheme:'app',privileges:{standard:true,secure:true,supportFetchAPI:true,codeCache:true}}]);
 const vad=a=>a.slice(1).find(x=>/\.vad$/i.test(x));
 if(!app.requestSingleInstanceLock())app.quit();else{

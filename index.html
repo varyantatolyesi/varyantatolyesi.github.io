@@ -1669,7 +1669,7 @@ const mb=n=>n>=1e6?nf(n/1e6)+' MB':Math.max(1,Math.round(n/1e3))+' KB';
 async function openVad(f){busy('Dosya açılıyor…');try{const{m,ts}=await readVad(f);await loadVad(m,ts);say(m.code+' açıldı.');return true}catch(e){console.error(e);say(e.u||'VAD dosyası açılamadı.')}finally{busy()}}
 $('vx').onclick=()=>job(async()=>{if(self!==top){$('ov').hidden=false;return}const b=await mkVad(metaNow(),await tiles(),stu.key,stu.cfg?.id),a=E('a',{href:URL.createObjectURL(b),download:safe(cod())+'.vad'});a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e4);say(`VAD dosyası ${mb(b.size)}${osz?' (orijinal '+mb(osz)+')':''}. ${stu.key?'Yalnızca bu stüdyonun kullanıcıları açabilir.':'Şifresiz, Varyant Atölyesi olan herkes açabilir.'}`)});
 /* ---------- giriş ve lisans: sunucuda doğrulanır ---------- */
-let ses=null;const VER='2026.12.28.5',API='https://nxsrrxycixzgvrgammwg.supabase.co',PUB='sb_publishable_dx14fsf6y9UJIS7-Ucx-cQ_hcABNBC1',web=(!!MS||/^https?:$/.test(location.protocol))&&self===top;
+let ses=null;const VER='2026.12.28.6',API='https://nxsrrxycixzgvrgammwg.supabase.co',PUB='sb_publishable_dx14fsf6y9UJIS7-Ucx-cQ_hcABNBC1',web=(!!MS||/^https?:$/.test(location.protocol))&&self===top;
 const rpc=async(fn,b={})=>{const c=new AbortController,t=setTimeout(()=>c.abort(),15000);try{const r=await fetch(API+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:PUB,'Content-Type':'application/json'},body:JSON.stringify(b),signal:c.signal});if(!r.ok)throw Error('sunucu '+r.status);return r.status===204?null:await r.json()}finally{clearTimeout(t)}};
 const trd=s=>s.split('-').reverse().join('.'),today=()=>{const d=new Date;return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
 // internetsiz çalışma: son doğrulamadan sonra en çok 7 gün
@@ -1678,10 +1678,11 @@ async function check(){const r=await rpc('program_oturum',{p_jeton:ses.t});if(r.
 async function licOf(){if(!web||!ses)return{ok:true,free:true,t:''};if(Date.now()-ses.z>3e5)try{await check()}catch(e){if(e.u)throw e}
  const r={f:ses.f,m:ses.m,e:ses.e};if(ses.x)return{...r,ok:false,t:'Lisans durdurulmuş.'};if(!ses.ok||ses.e<today())return{...r,ok:false,t:`Lisans süresi ${trd(ses.e)} tarihinde doldu.`};return{...r,ok:true,t:`Lisans ${trd(ses.e)} tarihine kadar geçerli.`}}
 let lic0={ok:true};const locked=()=>lic0.ok?false:(say(lic0.t+' Yeni desen açılamaz. Arşivdeki desenler açılabilir ve indirilebilir.'),true);
+const tekrar=t=>$('lm').replaceChildren(t,E('button',{type:'button',className:'pri',textContent:'Tekrar dene',style:'display:block;margin-top:16px',onclick:()=>location.reload()}));
 async function gate(){if(!web)return fload();const c=sget();
- if(c?.t){ses=c;try{const r=await rpc('program_oturum',{p_jeton:c.t});if(!r.hata){ses={...c,...r,z:Date.now()};sput(ses,!!localStorage.getItem('va-ses'));return opened()}sdel();ses=null}catch{if(Date.now()-c.z<OFFD)return opened();ses=null;$('lm').textContent='Oturumu doğrulamak için internete bağlanıp sayfayı yenileyin.';return}}
+ if(c?.t){ses=c;try{const r=await rpc('program_oturum',{p_jeton:c.t});if(!r.hata){ses={...c,...r,z:Date.now()};sput(ses,!!localStorage.getItem('va-ses'));return opened()}sdel();ses=null}catch{if(Date.now()-c.z<OFFD)return opened();ses=null;tekrar('Oturumu doğrulamak için internete bağlanıp tekrar deneyin.');return}}
  // panelde hiç kullanıcı tanımlanmamışsa program açıktır
- try{if(!(await rpc('program_durum')).kilitli){fload();$('lg').hidden=true;return}}catch{$('lm').textContent='Sunucuya ulaşılamadı. İnternetinizi kontrol edip sayfayı yenileyin.';return}
+ try{if(!(await rpc('program_durum')).kilitli){fload();$('lg').hidden=true;return}}catch{tekrar('Sunucuya ulaşılamadı. İnternetinizi kontrol edip tekrar deneyin.');return}
  $('lm').textContent='Devam etmek için giriş yapın.';$('lb').hidden=false;$('lu').value=mem('kul');$(mem('kul')?'lp':'lu').focus()}
 async function opened(){lic0=await licOf();fload();$('lg').hidden=true;$('lo').hidden=false;$('lo').title=`${ses.u}, ${ses.f}`;$('lo').textContent='Çıkış: '+ses.u;who();if(!lic0.ok)say(lic0.t+' Arşivdeki desenler açılabilir, yeni kayıt yapılamaz.');if(stu.dir&&!stu.need)await setDir(stu.dir).catch(()=>{});mopen()}
 const mopen=async()=>{if(!MS||!$('lg').hidden)return;try{const r=await mc(MS.dosya());if(r&&!locked())await open(new File([r.u],r.ad))}catch(e){console.error(e);say('Dosya açılamadı.')}};
