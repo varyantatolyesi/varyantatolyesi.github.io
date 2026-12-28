@@ -11,4 +11,4 @@ Chrome veya Edge ile açılmalıdır. Tüm hakları saklıdır.
 
 - `desktop/`: Windows masaüstü sürümü. Programın kendisi yine kökteki `index.html`'dir. `desktop/package.json` içindeki sürüm artırılınca GitHub kurulum dosyasını yapar, Windows'ta kurup dener ve yayınlar. Kurulu programlar yeni sürümü kendileri alır.
 
-`jxl/`: kayıpsız JPEG XL sıkıştırma. ImageMagick (magick-wasm 0.0.47) ve @jsquash/jxl 1.3.0 kullanılır, lisansları aynı klasördedir.
+`jxl/`: kayıpsız JPEG XL sıkıştırma. ImageMagick (magick-wasm 0.0.47) kullanılır, lisansı aynı klasördedir. Her parça kaydedilmeden önce geri açılıp karşılaştırılır.
