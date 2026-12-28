@@ -44,7 +44,7 @@ main{grid-area:stage;position:relative;background:var(--stage);overflow:hidden}
 <main><canvas id="view" aria-label="Desen önizlemesi"></canvas>
 <div class="tools"><select id="rep" aria-label="Tekrar türü"><option value="tek">Tek rapor</option><option value="duz">Düz tekrar</option><option value="yarim">Yarım kaydırma</option><option value="tugla">Tuğla tekrar</option></select>
 <button id="zo" aria-label="Uzaklaştır">−</button><button id="zi" aria-label="Yakınlaştır">+</button><button id="fit">Sığdır</button><button id="orig">Orijinali göster</button></div>
-<div id="msg" role="status" hidden></div><div id="busy" hidden></div></main><style>.row.chips>button{flex:none;min-height:36px;padding:0 10px;font-size:14px;border-radius:18px}#ar{position:fixed;inset:0;background:var(--bg);z-index:4;overflow:auto;padding:16px max(16px,3vw)}#ar>*{margin:0 0 14px}#sbx{display:grid;gap:12px;max-width:760px}#sbx form{display:grid;gap:10px;max-width:460px;border:1px solid var(--line);border-radius:8px;padding:16px}#sbx form h3{margin:0;font-size:18px}#sbx label{display:grid;gap:4px;font-size:15px}#sbx .code{font:600 16px/1.6 ui-monospace,Consolas,monospace;background:var(--soft);padding:10px;border-radius:6px;overflow-wrap:anywhere}.us{display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:6px 0}.us span{flex:1}#ag{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}#ag article{border:1px solid var(--line);border-radius:8px;overflow:hidden;display:grid;align-content:start}#ag img{width:100%;height:150px;object-fit:cover;display:block}#ag div{padding:10px;display:grid;gap:6px;overflow-wrap:anywhere}#ag .row{padding:0;display:flex}</style>
+<div id="msg" role="status" hidden></div><div id="busy" hidden></div><button id="pk" aria-expanded="true" aria-controls="yan" title="Araçları gizle"><span aria-hidden="true">›</span><b>Araçlar</b></button></main><style>#pk{position:absolute;right:0;top:50%;transform:translateY(-50%);z-index:2;border-right:0;border-radius:8px 0 0 8px;padding:10px 0;width:30px;min-height:72px;display:grid;justify-items:center;gap:8px;font-size:22px;line-height:1}#pk b{display:none;writing-mode:vertical-rl;font-size:15px}.kapali #pk b{display:block}@media(min-width:761px){#app.kapali{grid-template-columns:minmax(0,1fr) 0}#app.kapali>aside{display:none}}@media(max-width:760px){#pk{display:none}}</style><style>.row.chips>button{flex:none;min-height:36px;padding:0 10px;font-size:14px;border-radius:18px}#ar{position:fixed;inset:0;background:var(--bg);z-index:4;overflow:auto;padding:16px max(16px,3vw)}#ar>*{margin:0 0 14px}#sbx{display:grid;gap:12px;max-width:760px}#sbx form{display:grid;gap:10px;max-width:460px;border:1px solid var(--line);border-radius:8px;padding:16px}#sbx form h3{margin:0;font-size:18px}#sbx label{display:grid;gap:4px;font-size:15px}#sbx .code{font:600 16px/1.6 ui-monospace,Consolas,monospace;background:var(--soft);padding:10px;border-radius:6px;overflow-wrap:anywhere}.us{display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:6px 0}.us span{flex:1}#ag{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}#ag article{border:1px solid var(--line);border-radius:8px;overflow:hidden;display:grid;align-content:start}#ag img{width:100%;height:150px;object-fit:cover;display:block}#ag div{padding:10px;display:grid;gap:6px;overflow-wrap:anywhere}#ag .row{padding:0;display:flex}</style>
 <style>
 #vars{grid-area:vars;border-top:1px solid var(--line);padding:10px 16px;display:flex;gap:10px;overflow-x:auto;align-items:stretch}
 #vars button{flex:none;width:112px;height:auto;padding:5px;text-align:left}#vars button canvas{display:block;width:100%;height:72px;border-radius:3px}
@@ -57,7 +57,7 @@ aside{grid-area:side;border-left:1px solid var(--line);overflow-y:auto;padding:1
 aside section{display:grid;gap:10px}aside label{font-size:15px}.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>button,.row>select{flex:1}
 .t{width:100%;min-height:44px;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:0 12px;font-weight:700}
 #tabs button{padding:0 8px;font-size:14px}#abox{display:grid;gap:10px}#hg{width:100%;height:80px;background:var(--soft);border-radius:4px;color:var(--mut)}#abl{display:flex;gap:10px;align-items:center;min-height:44px}#abl input{width:22px;height:22px;accent-color:var(--acc)}.sl{display:grid;grid-template-columns:104px minmax(0,1fr) 62px;gap:8px;align-items:center;font-size:14px}.sl input[type=text]{width:100%;min-height:40px;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:0 6px;text-align:right}#pal{display:grid;gap:4px}
-.c{display:grid;grid-template-columns:22px 46px minmax(82px,1fr) auto auto auto;gap:4px;align-items:center;padding:3px;border-radius:8px;border:2px solid transparent}.c.on{border-color:var(--ink)}
+.c .kut{min-height:44px;width:100%;padding:0 6px;border:1px solid var(--line);text-align:left}.c .kut:hover:not(:disabled){filter:brightness(1.06)}.c .kut span{background:#fff;color:#111;border-radius:3px;padding:2px 5px;font-weight:700}.rg{grid-column:1/-1;display:grid;gap:8px;padding:8px 2px 6px}.r3{display:grid;grid-template-columns:48px repeat(3,minmax(0,1fr));gap:6px;align-items:end}.r3 label{display:grid;gap:2px;font-size:14px}.r2{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px}.rg .t{padding:0 8px}.rg select{padding:0 6px}.c{display:grid;grid-template-columns:22px minmax(82px,1fr) auto auto auto;gap:4px;align-items:center;padding:3px;border-radius:8px;border:2px solid transparent}.c.on{border-color:var(--ink)}
 .c i{height:44px;border-radius:4px;border:1px solid var(--line)}
 .c input[type=color]{width:48px;height:44px;padding:0;border:1px solid var(--line);border-radius:4px;background:none;cursor:pointer}
 .c input[type=text]{width:100%;min-height:44px;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:0 8px;font-variant-numeric:tabular-nums}
@@ -67,7 +67,7 @@ label b{float:right}
 #ov{position:fixed;inset:0;background:#000c;display:grid;place-items:center;padding:16px;z-index:5}
 #ov div{background:var(--bg);border-radius:8px;padding:16px;max-width:720px;width:100%;display:grid;gap:12px}#ov img{max-width:100%;max-height:60vh;margin:auto;display:block}
 </style>
-<aside>
+<aside id="yan">
 <section><h2>Varyant</h2><input id="name" class="t" aria-label="Varyant adı" maxlength="40"><div class="row"><button id="dup">Kopyala</button><button id="del">Sil</button></div><div class="row"><button id="ec">Efekti kopyala</button><button id="ep">Efekti yapıştır</button></div><div id="eb" hidden style="display:grid;gap:8px"><small id="et"></small><select id="em" aria-label="Yapıştırma biçimi"><option value="fark">Aynı renk değişimini uygula</option><option value="palet">Aynı renk paletini uygula</option><option value="ayar">Yalnızca ayarları uygula (Levels, Hue, Selective)</option></select></div></section>
 <section><h2>Renkler</h2><div class="row"><button id="mc">Renk renk</button><button id="mg">Degrade geçiş</button></div><div id="cbox"><div class="row"><button id="auto" aria-pressed="true">Otomatik getir</button><button id="man" aria-pressed="false">Elle seç</button></div>
 <small id="hint"></small><div id="pal"></div><div class="row"><button id="ed1">Ekrandan al</button><button id="tn" title="Yeni rengi, orijinal rengin açıklığına getirir">Ton dengele</button></div>
@@ -81,7 +81,7 @@ label b{float:right}
 <section><h2>Kodlu CAD</h2><small>Desen 1:1 ölçekte kalır, girdiğiniz ölçüyü tekrar ederek doldurur. Altına desen ve varyant kodu yazılır.</small>
 <select id="cs" aria-label="CAD ölçüsü"><option value="50,50">50 × 50 cm</option><option value="75,85">75 × 85 cm</option><option value="150,75">150 × 75 cm</option><option value="">Elle gir</option></select>
 <div class="two"><label>En (cm)<input id="cw" class="t" inputmode="decimal" value="50"></label><label>Boy (cm)<input id="ch" class="t" inputmode="decimal" value="50"></label></div>
-<label>Marka veya desenci adı<input id="brand" class="t" maxlength="60" placeholder="İsteğe bağlı"></label><div class="row"><button id="lgb">Logo ekle</button><button id="lgx" hidden>Logoyu kaldır</button><input id="lgf" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden></div><img id="lgi" alt="CAD logosu" hidden style="max-height:64px;max-width:100%;background:#fff;padding:6px;border-radius:4px"><select id="cl" aria-label="CAD yerleşimi"><option value="ayri">Her varyant ayrı dosya</option><option value="tek">Seçilenler tek sayfada yan yana</option></select><small id="ci"></small>
+<label>Marka veya desenci adı<input id="brand" class="t" maxlength="60" placeholder="İsteğe bağlı"></label><div class="row"><button id="lgb">Logo ekle</button><button id="lgx" hidden>Logoyu kaldır</button><input id="lgf" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden></div><img id="lgi" alt="CAD logosu" hidden style="max-height:64px;max-width:100%;background:#fff;padding:6px;border-radius:4px"><div id="fk" style="display:grid;gap:8px"><label>Logo filigranı<select id="fy" style="width:100%"><option value="">Kapalı</option><option value="0">Solda</option><option value="0.5">Ortada</option><option value="1">Sağda</option></select></label><div id="fa" hidden style="display:grid;gap:8px"><label>Boyut <b id="fbn"></b><input id="fb" type="range" min="8" max="90" value="35"></label><label>Belirginlik <b id="fon"></b><input id="fo" type="range" min="5" max="100" value="35"></label><label>Logo rengi<select id="fr" style="width:100%"><option value="">Kendi rengi</option><option value="#ffffff">Beyaz</option><option value="#000000">Siyah</option></select></label><canvas id="fc" aria-label="Filigran yerleşimi önizlemesi" style="width:100%;border:1px solid var(--line);border-radius:4px"></canvas></div><small id="fn"></small></div><select id="cl" aria-label="CAD yerleşimi"><option value="ayri">Her varyant ayrı dosya</option><option value="tek">Seçilenler tek sayfada yan yana</option></select><small id="ci"></small>
 <button id="cad" class="pri">CAD indir (TIFF)</button>
 <small>Desen yalnızca bu bilgisayarda işlenir, hiçbir yere yüklenmez. CMYK dosyalar açılırken sRGB'ye çevrilir. İnen dosyalar 8 bit RGB, sRGB profilli ve tek katmanlıdır.</small></section></aside>
 </div>
@@ -1345,7 +1345,11 @@ $('undo').onclick=()=>{fut.push(copy());load(hist.pop());btns()};$('redo').oncli
 let mt;const say=t=>{$('msg').textContent=t;$('msg').hidden=!t;clearTimeout(mt);if(t)mt=setTimeout(()=>$('msg').hidden=true,7000)};
 const busy=t=>{$('busy').textContent=t||'';$('busy').hidden=!t};
 const pix=c=>c.getContext('2d',{willReadFrequently:true}).getImageData(0,0,c.width,c.height);
-function shrink(c,m){let w=c.width,h=c.height,f=Math.min(1,m/Math.max(w,h)),cur=c;
+const PH=4096,yeni=(w,h)=>{if(w*h<=2e8&&w<=32000&&h<=32000)return mk(w,h);const o={width:w,height:h,P:[]};for(let y=0;y<h;y+=PH){const c=mk(w,Math.min(PH,h-y)),x=c.getContext('2d',{willReadFrequently:true});if(!x)throw Error('bellek');o.P.push({y,c})}return o};
+const parca=s=>s.P||[{y:0,c:s}],ciz=(x,s,dx,dy)=>{for(const p of parca(s))if(dy+p.y<x.canvas.height&&dy+p.y+p.c.height>0)x.drawImage(p.c,dx,dy+p.y)};
+const koy=(s,im,x,y)=>{for(const p of parca(s))if(y<p.y+p.c.height&&y+im.height>p.y){const g=p.c.getContext('2d');im instanceof ImageData?g.putImageData(im,x,y-p.y):g.drawImage(im,x,y-p.y)}};
+function shrink(c,m){if(c.P){const k=Math.max(0,Math.min(6,Math.floor(Math.log2(Math.max(c.width,c.height)/m)))),o=mk(Math.max(1,c.width>>k),Math.max(1,c.height>>k)),x=o.getContext('2d');for(const p of c.P){let q=p.c;for(let i=0;i<k;i++){const n=mk(Math.max(1,q.width>>1),Math.max(1,q.height>>1));n.getContext('2d').drawImage(q,0,0,n.width,n.height);q=n}x.drawImage(q,0,p.y>>k)}c=o}
+ let w=c.width,h=c.height,f=Math.min(1,m/Math.max(w,h)),cur=c;
  while(cur.width*.5>w*f){const n=mk(cur.width>>1,Math.max(1,cur.height>>1));n.getContext('2d').drawImage(cur,0,0,n.width,n.height);cur=n}
  const n=mk(Math.max(1,Math.round(w*f)),Math.max(1,Math.round(h*f))),x=n.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(cur,0,0,n.width,n.height);return n}
 const reAn=()=>{ZP=analyse(prev,S.base);ZT=analyse(thumb,S.base)};
@@ -1357,7 +1361,7 @@ function mapOne(c,base,col){let a=0;base.forEach((b,i)=>{if(d2(c,b)<d2(c,base[a]
 function setSource(c,name,dx=0,dy=0){dpiX=dx;dpiY=dy||dx;manual=false;adding=false;orS=false;aid=null;sf=null;saved=false;tl=null;osz=0;stu.f=null;clearTimeout(at0);$('sv').textContent='';$('tags').value='';$('code').value=name;src=c;W0=c.width;H0=c.height;label=name;prev=pix(shrink(c,1100));thumb=pix(shrink(c,150));work=mk(prev.width,prev.height);wx=work.getContext('2d');LR=range(prev);gs=0;buf=wx.createImageData(prev.width,prev.height);
  S={base:kmeans(prev,0),vars:[],cur:0,lock:[]};S.vars=[{n:'V01',c:S.base.map(x=>[...x])}];S.lock=S.base.map(()=>false);hist=[];fut=[];sel=solo=-1;btns();reAn();ui();fit();draw()}
 /* ---------- çizim ---------- */
-let rq=0;const draw=()=>{if(hist.length)later();rq||=requestAnimationFrame(()=>{rq=0;if(!ZP)return;wx.putImageData(show(ZP,showO?{c:S.base}:S.vars[S.cur],buf,solo),0,0);view();tn(S.cur)})};
+let rq=0;const draw=()=>{if(hist.length)later();rq||=requestAnimationFrame(()=>{rq=0;if(!ZP)return;wx.putImageData(show(ZP,showO?{c:S.base}:S.vars[S.cur],buf,solo),0,0);view();tn(S.cur);if($('fy').value&&logo)filO()})};
 function view(){const c=$('view'),r=c.getBoundingClientRect(),p=Math.min(2,devicePixelRatio||1);if(!r.width||!work)return;const w=Math.round(r.width*p),h=Math.round(r.height*p);if(c.width!==w||c.height!==h){c.width=w;c.height=h}
  const x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,w,h);const m=$('rep').value,tw=work.width*V.z*p,th=work.height*V.z*p,ox=V.x*p,oy=V.y*p;x.imageSmoothingEnabled=V.z*p<3;x.imageSmoothingQuality='high';
  const dr=(a,b)=>{const l=Math.round(a),t=Math.round(b);x.drawImage(work,l,t,Math.round(a+tw)-l,Math.round(b+th)-t)};
@@ -1408,14 +1412,29 @@ $('gr').onclick=()=>{mark();G().st.forEach(s=>s.p=Math.round((1-s.p)*100)/100);g
 const setG=g=>{mark();S.vars[S.cur].g=g;gs=0;solo=-1;if(showO){showO=false;$('orig').setAttribute('aria-pressed',false)}gui();draw();size()};
 $('go').onclick=()=>setG(ownG());$('mg').onclick=()=>G()||setG(ownG());$('mc').onclick=()=>G()&&setG(undefined);
 $('gp').replaceChildren(...PRE.map((h,i)=>{const b=E('button',{ariaLabel:'Hazır degrade '+(i+1),onclick:()=>setG(gOf(h))});b.style.background=css(gOf(h));return b}));
+/* ---------- renk girişi: seçici, RGB ve TCX/TPX kodu. Kodların renk karşılığı firmanın kendi listesinden gelir ---------- */
+let acik=-1,kitap={};const KF='renk-kodlari.json',kodT=(t,tur)=>{const m=t.trim().toUpperCase().match(/^(\d{2})[-\s.]?(\d{4})\s*(TCX|TPX|TPG)?$/);return m?`${m[1]}-${m[2]} ${m[3]||tur}`:null},kodu=h=>S.pk?.[h.toLowerCase()]||'';
+const rgbOf=h=>[1,3,5].map(k=>parseInt(h.slice(k,k+2),16)),hexOf=a=>'#'+a.map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0')).join('');
+async function kitapYaz(y){Object.assign(kitap,y);mem('kitap',JSON.stringify(kitap));if(stu.key&&stu.dir&&stu.role!=='izleyici')try{let o={};try{o=JSON.parse(await(await rd(stu.dir,KF)).text())}catch(e){if(e.name!=='NotFoundError')throw e}Object.assign(o,y);await wr(stu.dir,KF,JSON.stringify(o))}catch(e){console.error(e);say('Kod bu bilgisayara kaydedildi, ortak klasöre yazılamadı.')}}
+async function kitapAl(){try{const o=JSON.parse(await(await rd(stu.dir,KF)).text());for(const k in o)if(/^#[0-9a-f]{6}$/.test(o[k]))kitap[k]=o[k];mem('kitap',JSON.stringify(kitap))}catch{}}
+function renkGir(i,cur,kut){let h=hx(cur.c[i]),st=false;const sy=E('input',{type:'color',value:h,ariaLabel:'Renk seçici'}),N=['R','G','B'].map((t,k)=>E('input',{className:'t',type:'number',min:0,max:255,value:rgbOf(h)[k],ariaLabel:t})),kt=E('input',{className:'t',placeholder:'örnek: 18-1664',ariaLabel:'TCX veya TPX kodu',maxLength:12,value:kodu(h).replace(/ .*/,''),spellcheck:false}),tr=E('select',{ariaLabel:'Kod türü'},...['TCX','TPX'].map(t=>E('option',{textContent:t,selected:kodu(h).endsWith(t)}))),dm=E('small',{role:'status'}),kb=E('button',{type:'button',textContent:'Bu rengi koda kaydet',hidden:true});
+ const uy=(q,k)=>{h=q.toLowerCase();if(!st){mark();st=true}cur.c[i]=un(h);if(k)(S.pk||={})[h]=k;kut.style.background=h;kut.replaceChildren(...(kodu(h)?[E('span',{textContent:kodu(h)})]:[]));sy.value=h;draw()},son=()=>st=false,sa=()=>rgbOf(h).forEach((v,k)=>N[k].value=v);
+ sy.oninput=()=>{uy(sy.value);sa()};sy.onchange=son;for(const n of N){n.oninput=()=>{if(N.every(x=>x.value!==''&&+x.value>=0&&+x.value<=255))uy(hexOf(N.map(x=>+x.value)))};n.onchange=()=>{son();if(!N.every(x=>x.value!==''&&+x.value>=0&&+x.value<=255)){say('RGB değerleri 0 ile 255 arasında olmalı.');sa()}}}
+ const ko=()=>{const k=kodT(kt.value,tr.value);if(!k){dm.textContent='Kodu 18-1664 biçiminde yazın.';kb.hidden=true;return}const q=kitap[k];if(q){uy(q,k);son();sa();dm.textContent=k+' uygulandı.';kb.hidden=true}else{dm.textContent=`${k} listenizde yok. Karteladaki RGB değerini yukarıya girip kaydedin, sonra kodu yazmanız yeter.`;kb.hidden=false}};
+ kt.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();ko()}};kb.onclick=async()=>{const k=kodT(kt.value,tr.value);if(!k)return ko();await kitapYaz({[k]:h});uy(h,k);son();kb.hidden=true;dm.textContent=k+' listenize kaydedildi.'};
+ const ds=E('input',{type:'file',accept:'.ase,.csv,.txt',hidden:true,async onchange(){const f=ds.files[0];if(!f)return;try{const y=await kodDosya(f),n=Object.keys(y).length;if(!n)throw 0;await kitapYaz(y);dm.textContent=`${n} renk kodu eklendi.`}catch(e){console.error(e);dm.textContent='Bu dosyada TCX veya TPX kodu bulunamadı.'}ds.value=''}});
+ const d=E('div',{className:'rg'},E('div',{className:'r3'},sy,...N.map((n,k)=>E('label',{},'RGB'[k],n))),E('div',{className:'r2'},kt,tr,E('button',{type:'button',textContent:'Uygula',onclick:ko})),dm,kb,E('button',{type:'button',textContent:'Renk listesi yükle (ASE, CSV)',onclick:()=>ds.click()}),ds);return d}
+// ASE (Adobe renk listesi) veya "kod, R, G, B" / "kod, #renk" satırları
+async function kodDosya(f){const y={},b=await f.arrayBuffer(),V=new DataView(b),ek=(ad,h)=>{const m=ad.toUpperCase().match(/(\d{2})-(\d{4})\s*(TCX|TPX|TPG)?/);if(m){const t=m[3]||(/TPX/i.test(f.name)?'TPX':'TCX');y[`${m[1]}-${m[2]} ${t}`]=h}};
+ if(b.byteLength>12&&V.getUint32(0)===0x41534546){let p=12;while(p+6<=b.byteLength){const t=V.getUint16(p),n=V.getUint32(p+2);p+=6;if(t===1){const l=V.getUint16(p);let ad='';for(let i=0;i<l-1;i++)ad+=String.fromCharCode(V.getUint16(p+2+i*2));const q=p+2+l*2,md=String.fromCharCode(...new Uint8Array(b,q,4)),v=k=>V.getFloat32(q+4+k*4);
+   if(md==='RGB ')ek(ad,hexOf([v(0),v(1),v(2)].map(x=>x*255)));else if(md==='LAB '){const L=v(0)*100,fy=(L+16)/116,li=t=>t>6/29?t**3:(t-4/29)*108/841,X=li(fy+v(1)/500)*.9642,Y=li(fy),Z=li(fy-v(2)/200)*.8249,e=x=>255*(x<=.0031308?x*12.92:1.055*x**(1/2.4)-.055);ek(ad,hexOf([3.1341359*X-1.6172206*Y-.490686*Z,-.9787955*X+1.9161408*Y+.0334543*Z,.0719453*X-.2289914*Y+1.4052427*Z].map(e)))}}p+=n}return y}
+ for(const l of new TextDecoder().decode(b).split(/\r?\n/)){const k=l.match(/\d{2}-\d{4}\s*(?:TCX|TPX|TPG)?/i);if(!k)continue;const g=l.replace(k[0],' '),x=g.match(/#?\b([0-9a-f]{6})\b/i),r=g.match(/(\d{1,3})\s*[,;\t ]\s*(\d{1,3})\s*[,;\t ]\s*(\d{1,3})/);if(r&&r.slice(1).every(v=>+v<256))ek(k[0],hexOf(r.slice(1).map(Number)));else if(x)ek(k[0],'#'+x[1].toLowerCase())}return y}
 function rows(){gui();aui();S.m=manual;setMode();$('gen').disabled=!S.base.length&&!G();const cur=S.vars[S.cur];$('kn').textContent=S.base.length;$('k').value=S.base.length;
- $('pal').replaceChildren(...S.base.map((b,i)=>{const h=hx(cur.c[i]),col=E('input',{type:'color',value:h,ariaLabel:`${i+1}. yeni renk`}),tx=E('input',{type:'text',value:h.toUpperCase(),maxLength:7,ariaLabel:`${i+1}. renk kodu`,spellcheck:false});
-  const org=E('i',{title:'Orijinal '+hx(b).toUpperCase()});org.style.background=hx(b);let st=false;
-  col.oninput=()=>{if(!st){mark();st=true}cur.c[i]=un(col.value);tx.value=col.value.toUpperCase();draw()};col.onchange=()=>st=false;
-  tx.onchange=()=>{let v=tx.value.trim();if(v[0]!=='#')v='#'+v;if(/^#[0-9a-f]{3}$/i.test(v))v='#'+[...v.slice(1)].map(q=>q+q).join('');if(!/^#[0-9a-f]{6}$/i.test(v)){tx.value=hx(cur.c[i]).toUpperCase();return say('Renk kodu #C4122F biçiminde olmalı.')}mark();cur.c[i]=un(v);rows();draw()};
+ $('pal').replaceChildren(...S.base.map((b,i)=>{const h=hx(cur.c[i]),col=E('button',{type:'button',className:'kut',ariaLabel:`${i+1}. yeni renk, değiştirmek için tıklayın`,title:'Rengi değiştir',onclick(){acik=acik===i?-1:i;sel=i;rows()}});col.style.background=h;col.setAttribute('aria-expanded',acik===i);const pk=kodu(h);if(pk)col.append(E('span',{textContent:pk}));
+  const org=E('i',{title:'Orijinal renk'});org.style.background=hx(b);
   const lk=E('button',{textContent:S.lock[i]?'Kilitli':'Kilitle',onclick(){S.lock[i]=!S.lock[i];rows()}});lk.setAttribute('aria-pressed',!!S.lock[i]);
   const mo=E('button',{textContent:'Yer',title:'Bu rengin desendeki yerini göster',onclick(){solo=solo===i?-1:i;sel=i;rows();draw()}});mo.setAttribute('aria-pressed',solo===i);
-  const r=E('div',{className:'c'+(sel===i?' on':'')},org,col,tx,lk,mo,E('button',{textContent:'×',ariaLabel:`${i+1}. rengi listeden çıkar`,title:'Listeden çıkar',onclick:()=>drop(i)}));r.onclick=()=>{sel=i;[...$('pal').children].forEach((q,j)=>q.classList.toggle('on',j===i))};r.addEventListener('focusin',()=>{sel=i;[...$('pal').children].forEach((q,j)=>q.classList.toggle('on',j===i))});return r}))}
+  const r=E('div',{className:'c'+(sel===i?' on':'')},org,col,lk,mo,E('button',{textContent:'×',ariaLabel:`${i+1}. rengi listeden çıkar`,title:'Listeden çıkar',onclick:()=>drop(i)}));const isa=()=>{sel=i;[...$('pal').children].forEach((q,j)=>q.classList.toggle('on',j===i))};r.onclick=isa;r.addEventListener('focusin',isa);if(acik===i)r.append(renkGir(i,cur,col));return r}))}
 function tn(i){const c=$('vars').children[i+1]?.querySelector('canvas');if(c)c.getContext('2d').putImageData(show(ZT,S.vars[i],new ImageData(ZT.w,ZT.h)),0,0)}
 function ui(){const v=$('vars');const card=(t,on,fn,ck,set)=>{const c=mk(ZT.w,ZT.h);c.style.objectFit='cover';const b=E('button',{onclick:fn},c,E('span',{textContent:t}));b.setAttribute('aria-pressed',on);
   return E('div',{className:'v'},b,E('label',{title:'İndirmek için seç'},E('input',{type:'checkbox',checked:!!ck,ariaLabel:t+' indirmek için seç',onchange(e){set(e.target.checked);size()}})))};
@@ -1481,12 +1500,51 @@ $('gen').onclick=()=>{mark();if(G()){const m=$('mood').value,first=S.vars.length
  S.cur=first;showO=false;$('orig').setAttribute('aria-pressed',false);ui();draw();$('vars').children[first+1].scrollIntoView({block:'nearest',inline:'start'})};
 /* ---------- dosya açma ---------- */
 const script=u=>new Promise((r,j)=>document.head.append(E('script',{src:u,onload:r,onerror:()=>j(Error('TIFF okuyucu yüklenemedi, internet bağlantınızı kontrol edin.'))})));
-const ios=/iP(hone|ad|od)/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1,MAXP=ios?16e6:260e6;
+const ios=/iP(hone|ad|od)/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1,MAXP=ios?16e6:260e6,MAXT=ios?16e6:6e8;
 const cmykJpg=d=>{if(d[0]!==255||d[1]!==216)return false;let p=2;while(p<d.length-10&&d[p]===255){const m=d[p+1];if(m>=0xC0&&m<=0xCF&&![0xC4,0xC8,0xCC].includes(m))return d[p+9]===4;if(m===0xDA)break;p+=2+(d[p+2]<<8|d[p+3])}return false};
 // JPG/PNG içindeki dpi
 function imgDpi(d){const V=new DataView(d.buffer),r=(o,le,t0)=>{const n=V.getUint16(o,le),g={};for(let i=0;i<n;i++){const e=o+2+i*12,t=V.getUint16(e,le);if(t===282||t===283){const p=t0+V.getUint32(e+8,le);g[t]=V.getUint32(p,le)/V.getUint32(p+4,le)}if(t===296)g.u=V.getUint16(e+8,le)}const u=g.u===3?2.54:1;return g[282]?[g[282]*u,(g[283]||g[282])*u]:null};
  try{if(d[0]===137){let p=8;while(p<d.length-20){const n=V.getUint32(p),t=String.fromCharCode(...d.slice(p+4,p+8));if(t==='pHYs'&&d[p+16]===1){const q=v=>Math.round(v*.0254*100)/100;return[q(V.getUint32(p+8)),q(V.getUint32(p+12))]}if(t==='IDAT')break;p+=12+n}}
  else if(d[0]===255){let p=2,j=null,e=null;while(p<d.length-20&&d[p]===255){const m=d[p+1],n=V.getUint16(p+2);if(m===0xDA)break;if(m===0xE0&&d[p+4]===74){const u=d[p+11],f=u===2?2.54:1;if(u)j=[V.getUint16(p+12)*f,V.getUint16(p+14)*f]}if(m===0xE1&&d[p+4]===69&&d[p+5]===120){const t=p+10,le=d[t]===73;e=r(t+V.getUint32(t+4,le),le,t)}p+=2+n}return e||j||[0,0]}}catch{}return[0,0]}
+/* ---------- TIFF okuyucu: LZW, ZIP, PackBits, sıkıştırmasız; şerit/karo; 1-16 bit; BigTIFF. Dosya parça parça okunur ---------- */
+function lzw(s,n){const o=new Uint8Array(n),T=new Uint32Array(4097),L=new Uint32Array(4097);let p=0,buf=0,nb=0,w=9,nx=258,pp=-1,pl=0,op=0;
+ while(op<n){while(nb<w){if(p>=s.length)return o;buf=(buf<<8|s[p++])&0xffffff;nb+=8}const c=buf>>nb-w&(1<<w)-1;nb-=w;
+  if(c===256){w=9;nx=258;pp=-1;continue}if(c===257)break;if(pp>=0&&nx<4096){T[nx]=pp;L[nx]=pl+1;nx++}
+  const st=op;if(c<256)o[op++]=c;else{if(c>=nx)throw Error('LZW verisi bozuk');let a=T[c];const e=Math.min(n,op+L[c]);while(op<e)o[op++]=o[a++]}
+  pp=st;pl=op-st;if(nx>=(1<<w)-1&&w<12)w++}return o}
+function pbits(s,n){const o=new Uint8Array(n);let p=0,q=0;while(q<n&&p<s.length){const c=s[p++];if(c<128){o.set(s.subarray(p,Math.min(p+c+1,p+n-q)),q);p+=c+1;q+=c+1}else if(c>128){o.fill(s[p++],q,q+257-c);q+=257-c}}return o}
+const TSZ={1:1,2:1,3:2,4:4,5:8,6:1,7:1,8:2,9:4,10:8,11:4,12:8,13:4,16:8,17:8,18:8};
+async function tiffBilgi(f){const al=async(o,n)=>new DataView(await f.slice(o,o+n).arrayBuffer()),h=await al(0,16),le=h.getUint16(0)===0x4949,big=h.getUint16(2,le)===43,u64=(v,o)=>Number(v.getBigUint64(o,le));let at=big?u64(h,8):h.getUint32(4,le),en=null;
+ for(let k=0;at&&k<64;k++){const n=big?u64(await al(at,8),0):(await al(at,2)).getUint16(0,le),z=big?20:12,h0=big?8:2,v=await al(at+h0,n*z+(big?8:4)),d={},in0=big?8:4;
+  for(let i=0;i<n;i++){const e=i*z,id=v.getUint16(e,le),ty=v.getUint16(e+2,le),ct=big?u64(v,e+4):v.getUint32(e+4,le),sz=(TSZ[ty]||1)*ct;if(![254,256,257,258,259,262,273,274,277,278,279,282,283,284,296,317,320,322,323,324,325,338,339,34675].includes(id)||sz>1e9)continue;
+   let q=v,o=e+(big?12:8);if(sz>in0){q=await al(big?u64(v,o):v.getUint32(o,le),sz);o=0}
+   d[id]=ty===7||ty===1?new Uint8Array(q.buffer,q.byteOffset+o,ct):Array.from({length:ct},(_,j)=>ty===3?q.getUint16(o+j*2,le):ty===4||ty===13?q.getUint32(o+j*4,le):ty===5?q.getUint32(o+j*8,le)/(q.getUint32(o+j*8+4,le)||1):ty===16||ty===18?u64(q,o+j*8):q.getUint8(o+j))}
+  if(d[256]&&d[257]&&(!en||d[256][0]*d[257][0]>en[256][0]*en[257][0]))en=d;at=big?u64(v,n*z):v.getUint32(n*z,le)}
+ if(!en)return null;const g=(t,x)=>en[t]?.[0]??x;return{d:en,le,big,w:g(256),h:g(257),b:g(258,1),c:g(259,1),v:g(262,1),n:g(277,en[258]?.length||1),pl:g(284,1)===2,pr:g(317,1),fl:g(339,1),icc:en[34675]&&new Uint8Array(en[34675])}}
+const tiffOzet=t=>`TIFF ${t.w}×${t.h}, ${t.b} bit, ${t.n} kanal, renk ${t.v}, sıkıştırma ${t.c}${t.pr>1?', öngörü '+t.pr:''}${t.pl?', ayrı kanal':''}${t.big?', BigTIFF':''}`;
+const tiffOlur=t=>[1,5,8,32946,32773].includes(t.c)&&([8,16].includes(t.b)&&[0,1,2,3,5].includes(t.v)||[1,2,4].includes(t.b)&&[0,1,3].includes(t.v)&&t.n===1)&&t.pr<3&&t.fl!==3&&(t.v<2||t.v===3||t.n>=(t.v===5?4:3));
+async function tiffOku(f,t){const{d,le,w:W,h:H,b,c,v,n,pl,pr}=t,ka=!!d[322],cw=ka?d[322][0]:W,rs=ka?d[323][0]:Math.min(H,d[278]?.[0]||H),of=d[324]||d[273],bc=d[325]||d[279],ax=Math.ceil(W/cw),ay=Math.ceil(H/rs),ch=pl?1:n,cs=pl?n:1,rb=Math.ceil(cw*ch*b/8),out=yeni(W,H);
+ const m=v===5?4:v===2?3:1,al=v===2&&n>3&&(d[338]?.[0]===1||d[338]?.[0]===2),hz=v===5?{g:null}:null;let not='';if(hz&&t.icc)try{hz.g=cmykGrid(t.icc)}catch(e){console.error(e)}
+ const ham=(u,len)=>c===5?lzw(u,len):c===8||c===32946?pako.inflate(u):c===32773?pbits(u,len):u;
+ // ham bayt -> kanal başına 8 bit
+ const sekiz=(u,rows)=>{if(b===16){const L=cw*ch*rows,o=new Uint8Array(L);if(pr===2){const V=new Uint16Array(L),hi=le?1:0;for(let i=0;i<L;i++)V[i]=u[2*i+hi]<<8|u[2*i+1-hi];for(let y=0;y<rows;y++)for(let i=y*cw*ch+ch,e=(y+1)*cw*ch;i<e;i++)V[i]+=V[i-ch];for(let i=0;i<L;i++)o[i]=V[i]>>8}else for(let i=0,j=le?1:0;i<L;i++,j+=2)o[i]=u[j];return o}
+  if(b===8){if(pr===2){if(c===1)u=u.slice();const S=cw*ch;for(let y=0;y<rows;y++)for(let i=y*S+ch,e=(y+1)*S;i<e;i++)u[i]+=u[i-ch]}return u}
+  const o=new Uint8Array(cw*rows),k=(1<<b)-1,mul=v===3?1:255/k;for(let y=0;y<rows;y++)for(let x=0;x<cw;x++){const p=x*b;o[y*cw+x]=(u[y*rb+(p>>3)]>>8-b-(p&7)&k)*mul}return o};
+ const bh=ka?rs:Math.max(rs>512?256:Math.ceil(256/rs)*rs,1);let son=performance.now();
+ const bant=async(px,y,h)=>{if(v===5)not=await cmyk(px,t.icc,hz);else if(t.icc&&v>1)not=toS(px,t.icc);koy(out,new ImageData(px,W),0,y);if(performance.now()-son>120){busy(`Desen açılıyor… %${Math.round((y+h)/H*100)}`);await rest();son=performance.now()}};
+ const yaz=(px,u,x0,y0,rows,ro,k)=>{const ww=Math.min(cw,W-x0),cm=d[320],N=cm?cm.length/3:0;for(let y=0;y<rows;y++){let i=((y+ro)*cw)*ch,j=((y0+y)*W+x0)*4;
+  if(pl){const z=v===5?k:v<2?0:k;if(v===5?k>3:v===2?k>(al?3:2):k>0)return;for(let x=0;x<ww;x++,i++,j+=4){const q=u[i];if(v<2){const g=v?q:255-q;px[j]=px[j+1]=px[j+2]=g}else px[j+z]=q}}
+  else if(v===3)for(let x=0;x<ww;x++,i+=ch,j+=4){const q=u[i];px[j]=cm[q]>>8;px[j+1]=cm[N+q]>>8;px[j+2]=cm[2*N+q]>>8}
+  else if(m===1)for(let x=0;x<ww;x++,i+=ch,j+=4)px[j]=px[j+1]=px[j+2]=v?u[i]:255-u[i];
+  else for(let x=0;x<ww;x++,i+=ch,j+=4){px[j]=u[i];px[j+1]=u[i+1];px[j+2]=u[i+2];if(m===4||al)px[j+3]=u[i+3]}}};
+ const oku=async(o,l)=>new Uint8Array(await f.slice(o,o+l).arrayBuffer()),bos=h=>new Uint8ClampedArray(W*h*4).fill(255);
+ // tek dev şerit: sıkıştırmasızsa dilim dilim okunur, değilse bir kez açılıp dilimlenir
+ if(!ka&&rs>512&&!(c!==1&&ay>1&&rs<=4096)){for(let ry=0;ry<ay;ry++){const R0=Math.min(rs,H-ry*rs),K=[];if(c!==1)for(let k=0;k<cs;k++){const q=ry+k*ay;K.push(ham(await oku(of[q],bc[q]),rb*R0))}
+   for(let y=0;y<R0;y+=bh){const h=Math.min(bh,R0-y),px=bos(h);for(let k=0;k<cs;k++){const q=ry+k*ay,u=c===1?await oku(of[q]+y*rb,h*rb):K[k].subarray(y*rb,(y+h)*rb);yaz(px,sekiz(u,h),0,0,h,0,k)}await bant(px,ry*rs+y,h)}}}
+ else{const grup=ka?1:Math.max(1,Math.floor(bh/rs));for(let gy=0;gy<ay;gy+=grup){const y0=gy*rs,h=Math.min(grup*rs,H-y0),px=bos(h),I=[];for(let r=gy;r<Math.min(ay,gy+grup);r++)for(let x=0;x<ax;x++)for(let k=0;k<cs;k++)I.push([r,x,k,r*ax+x+k*ax*ay]);
+   let a=Infinity,e=0,top=0;for(const q of I){a=Math.min(a,of[q[3]]);e=Math.max(e,of[q[3]]+bc[q[3]]);top+=bc[q[3]]}const B=e-a<=top*2+65536?await oku(a,e-a):null;
+   for(const[r,x,k,q]of I){if(!bc[q])continue;const rows=ka?rs:Math.min(rs,H-r*rs),u=B?B.subarray(of[q]-a,of[q]-a+bc[q]):await oku(of[q],bc[q]),z=ham(u,rb*rows);if(z.length<rb*Math.min(rows,H-r*rs))throw Error('eksik veri');yaz(px,sekiz(z,rows),x*cw,(r-gy)*rs,Math.min(rows,H-r*rs),0,k)}await bant(px,y0,h)}}
+ if(v!==5&&b===16)not=(not?not+' ':'')+'16 bit dosya açıldı. Çıktı 8 bit olur.';return{c:out,not}}
 // TIFF piksellerini 8 bit RGBA'ya açar. Kayıtlı seçim kanalları saydamlık sayılmaz
 function px8(p,w,h){const v=p.t262?.[0]??2,n=p.t258?.length||1,b=p.t258?.[0]||8,A=w*h;if(p.t284?.[0]===2&&n>1)throw Error('Bu TIFF kanal sırası (Per Channel) ile kaydedilmiş. Interleaved seçeneğiyle kaydedip yeniden açın.');
  if(v!==2&&v!==5||b!==8&&b!==16)return new Uint8ClampedArray(UTIF.toRGBA8(p).buffer,0,A*4);
@@ -1508,7 +1566,7 @@ function cmykGrid(b){const V=new DataView(b.buffer),nt=V.getUint32(128),g={},tx=
   for(let z=0;z<16;z++){let f=1,h=b0;for(let y2=0;y2<4;y2++)if(z>>y2&1){f*=u[y2][1];h+=S4[y2]}else f*=1-u[y2][1];if(f){r0+=X[h]*f;r1+=X[h+1]*f;r2+=X[h+2]*f}}
   r0=k*r0+(1-k)*W[0];r1=k*r1+(1-k)*W[1];r2=k*r2+(1-k)*W[2];T[q++]=255*e(3.1341359*r0-1.6172206*r1-.490686*r2);T[q++]=255*e(-.9787955*r0+1.9161408*r1+.0334543*r2);T[q++]=255*e(.0719453*r0-.2289914*r1+1.4052427*r2)}
  return{T,M}}
-async function cmyk(px,icc){let g=null;if(icc)try{g=cmykGrid(icc)}catch(e){console.error(e)}const own=!!g;g||={T:Float32Array.from(atob(F39),c=>c.charCodeAt(0)),M:11};
+async function cmyk(px,icc,hz){let g=hz?hz.g:null;if(!hz&&icc)try{g=cmykGrid(icc)}catch(e){console.error(e)}const own=!!g;g||={T:Float32Array.from(atob(F39),c=>c.charCodeAt(0)),M:11};
  const{T,M}=g,s=(M-1)/255,D=[M**3*3,M*M*3,M*3];let lk=-1,r=0,G=0,b=0,t=performance.now();
  for(let i=0;i<px.length;i+=4){const C=px[i],m=px[i+1],Y=px[i+2],K=px[i+3],key=(C<<24|m<<16|Y<<8|K)>>>0;
   if(key!==lk){lk=key;const c0=C*s,m0=m*s,y0=Y*s,k0=K*s,ci=Math.min(M-2,c0|0),mi=Math.min(M-2,m0|0),yi=Math.min(M-2,y0|0),ki=Math.min(M-2,k0|0),fc=c0-ci,fm=m0-mi,fy=y0-yi,fk=k0-ki,h=ci*D[0]+mi*D[1]+yi*D[2]+ki*3;
@@ -1532,16 +1590,17 @@ function toS(px,b){try{const V=new DataView(b.buffer),n=V.getUint32(128),g={};if
  if(mx<=3)return'';const[a,c,d]=m,[l0,l1,l2]=L;for(let i=0;i<px.length;i+=4){const r=l0[px[i]],G=l1[px[i+1]],B=l2[px[i+2]];px[i]=g8(a[0]*r+a[1]*G+a[2]*B);px[i+1]=g8(c[0]*r+c[1]*G+c[2]*B);px[i+2]=g8(d[0]*r+d[1]*G+d[2]*B)}return'Dosyanın renk profili sRGB\'ye çevrildi.'}catch(e){console.error(e);return'Renk profili okunamadı, sRGB kabul edildi.'}}
 async function open(f){if(!f)return;await flush();if(/\.vad$/i.test(f.name))return openVad(f);
  if(/\.cxf$/i.test(f.name))return say('CXF dosyaları kapalı biçimde olduğu için açılamıyor. Desenin TIFF, PNG veya JPG hâlini kullanın.');
- busy('Desen açılıyor…');await rest();
- try{let c,dx=0,dy=0,note='';if(/\.tiff?$/i.test(f.name)){if(!window.UTIF){await script('https://cdn.jsdelivr.net/npm/pako@1.0.11/dist/pako.min.js');await script('https://cdn.jsdelivr.net/npm/utif@3.1.0/UTIF.js')}
-   const b=await f.arrayBuffer(),L=UTIF.decode(b),ar=q=>(q.t256?.[0]||0)*(q.t257?.[0]||0),p=L.reduce((a,q)=>ar(q)>ar(a)?q:a,L[0]);
-   if(!ar(p))throw Error('Bu TIFF okunamadı.');if(ar(p)>MAXP)throw Error('Bu desen bu cihaz için çok büyük. Bilgisayarda açmayı deneyin.');
-   UTIF.decodeImage(b,p);const px=px8(p,p.width,p.height);p.data=null;const v=t=>p[t]?.[0]||0,un=v('t296')===3?2.54:1;dx=v('t282')*un;dy=v('t283')*un;if(v('t296')===1||dx<10)dx=dy=0;
-   if(v('t262')===5)note=await cmyk(px,p.t34675&&Uint8Array.from(p.t34675));else if(v('t258')>8)note='16 bit dosya açıldı. Çıktı 8 bit olur.';
-   if(p.t34675&&v('t262')!==5){const n=toS(px,Uint8Array.from(p.t34675));if(n)note=n}c=mk(p.width,p.height);c.getContext('2d').putImageData(new ImageData(px,p.width),0,0)}
+ let oz='';busy('Desen açılıyor…');await rest();
+ try{let c,dx=0,dy=0,note='';const im=new Uint8Array(await f.slice(0,4).arrayBuffer()),i4=String.fromCharCode(...im);if(i4==='8BPS')throw Error('Bu dosya Photoshop belgesi (PSD). Photoshop\'ta TIFF olarak kaydedip onu açın.');
+  if(/^(II[*+]\0|MM\0[*+])$/.test(i4)){const t=await tiffBilgi(f);if(!t)throw Error('Bu TIFF okunamadı, dosya eksik veya bozuk olabilir.');oz=tiffOzet(t);if(t.w*t.h>MAXT)throw Error(`Bu desen çok büyük (${t.w} × ${t.h} piksel). En çok ${Math.round(MAXT/1e6)} milyon piksel açılabilir.`);
+   const un=t.d[296]?.[0]===3?2.54:1;dx=(t.d[282]?.[0]||0)*un;dy=(t.d[283]?.[0]||0)*un;if(t.d[296]?.[0]===1||dx<10)dx=dy=0;
+   if(tiffOlur(t)){const r=await tiffOku(f,t);c=r.c;note=r.not}
+   else{if(t.b===32)throw Error('Bu TIFF 32 bit. Photoshop\'ta Görüntü > Mod bölümünden 8 veya 16 bit yapıp yeniden açın.');if(t.v===8)throw Error('Bu TIFF Lab renginde. Photoshop\'ta RGB veya CMYK\'ye çevirip yeniden açın.');if(t.big||t.w*t.h>MAXP)throw Error('desteklenmiyor');
+    const b=await f.arrayBuffer(),L=UTIF.decode(b),ar=q=>(q.t256?.[0]||0)*(q.t257?.[0]||0),p=L.reduce((a,q)=>ar(q)>ar(a)?q:a,L[0]);UTIF.decodeImage(b,p);const px=px8(p,p.width,p.height);p.data=null;
+    if(t.v===5)note=await cmyk(px,t.icc);else if(t.icc)note=toS(px,t.icc);c=mk(p.width,p.height);c.getContext('2d').putImageData(new ImageData(px,p.width),0,0)}}
   else{const b=await createImageBitmap(f),w=b.width,h=b.height;if(w*h>MAXP)throw Error('Bu desen bu cihaz için çok büyük. Bilgisayarda açmayı deneyin.');if(cmykJpg(new Uint8Array(await f.slice(0,3e6).arrayBuffer())))note='Bu JPG CMYK, rengini tarayıcı çevirdi. En doğru renk için aynı deseni TIFF olarak açın.';[dx,dy]=imgDpi(new Uint8Array(await f.slice(0,2e5).arrayBuffer()));c=mk(w,h);c.getContext('2d').drawImage(b,0,0,w,h);b.close()}
-  isSample='';setSource(c,f.name.replace(/\.[^.]+$/,''),dx,dy);sf=f;osz=f.size;sugg();if(note)say(note);busy();return true}
- catch(e){console.error(e);say(/^(Bu|TIFF)/.test(e.message)?e.message:'Dosya açılamadı. TIFF ise sıkıştırmasız RGB olarak, değilse PNG veya JPG olarak kaydedip tekrar deneyin.')}
+  acik=-1;isSample='';setSource(c,f.name.replace(/\.[^.]+$/,''),dx,dy);sf=f;osz=f.size;sugg();if(note)say(note);busy();return true}
+ catch(e){console.error(e);say(/^(Bu|TIFF)/.test(e.message)?e.message:e instanceof RangeError||e.message==='bellek'?'Bu desen için bilgisayarın boş belleği yetmedi. Diğer programları kapatıp yeniden deneyin.':'Dosya açılamadı. Program yetkilisine şunu iletin: '+(oz||f.name)+' ('+String(e.message).slice(0,60)+')')}
  busy()}
 $('open').onclick=()=>$('file').click();$('file').onchange=e=>{if(!locked())open(e.target.files[0]);e.target.value=''};
 addEventListener('dragover',e=>e.preventDefault());addEventListener('drop',e=>{e.preventDefault();if($('lg').hidden&&!locked())open(e.dataTransfer.files[0])});
@@ -1571,7 +1630,7 @@ const rgb=s=>{const o=new Uint8Array(s.length/4*3);for(let i=0,j=0;i<s.length;i+
 const strip=mk(1,1),strip2=mk(1,1);
 // deseni şerit şerit bir kez çözümler, istenen bütün varyantları boyar
 async function render(cols,cb,w=W0,h=H0){const st=Math.max(16,Math.min(256,Math.floor(2e6/w))),sx=strip.getContext('2d',{willReadFrequently:true});
- for(let y=0;y<h;y+=st){const n=Math.min(st,h-y);strip.width=w;strip.height=n;sx.drawImage(src,0,-y);const im=sx.getImageData(0,0,w,n),z=S.base.length&&cols.some(v=>!v.g)?analyse(im,S.base):null;
+ for(let y=0;y<h;y+=st){const n=Math.min(st,h-y);strip.width=w;strip.height=n;ciz(sx,src,0,-y);const im=sx.getImageData(0,0,w,n),z=S.base.length&&cols.some(v=>!v.g)?analyse(im,S.base):null;
   for(let i=0;i<cols.length;i++){const v=cols[i],same=!z||v.c.every((c,k)=>d2(c,S.base[k])<1e-12);const q=v.g?gmap(im.data,v.g,new ImageData(w,n)):!same?paint(z,v.c,new ImageData(w,n)):onA(v.a)?new ImageData(new Uint8ClampedArray(im.data),w,n):im;await cb(i,adj(q,v.a),y)}
   busy(`Hazırlanıyor… %${Math.round((y+n)/h*100)}`);await rest()}}
 const safe=s=>s.replace(/[^\p{L}\p{N} ._-]/gu,'').trim()||'desen';
@@ -1588,9 +1647,19 @@ const cod=()=>$('code').value.trim()||label;
 $('save').onclick=()=>job(async()=>{const l=chosen(),[dx,dy]=res(),o=await target(uniq(l.map(v=>safe(cod()+'-'+v.n))));if(!o)return;busy('Hazırlanıyor…');
  for(let i=0;i<o.length;i++)await o[i].add(tiffHead(W0,H0,dx,dy,cod()+' / '+l[i].n));await render(l,(i,im)=>o[i].add(rgb(im.data)));for(const t of o)await t.end();done(o,l.length);if($('aa').checked)store(true)});
 /* ---------- marka ve logo: bu tarayıcıda hatırlanır ---------- */
-const mem=(k,v)=>{try{if(v===undefined)return localStorage.getItem('va-'+k)||'';localStorage.setItem('va-'+k,v)}catch{return''}};let logo=null;
-const setL=u=>{$('lgx').hidden=$('lgi').hidden=!u;$('lgb').textContent=u?'Logoyu değiştir':'Logo ekle';if(!u){logo=null;return}const i=new Image;i.onload=()=>logo=i;i.onerror=()=>{say('Logo okunamadı. PNG veya JPG deneyin.');setL('')};i.src=u;$('lgi').src=u};
-try{clip=JSON.parse(mem('clip')||'null')}catch{}cInfo();$('brand').value=mem('brand');$('brand').onchange=()=>mem('brand',$('brand').value.trim());setL(mem('logo'));
+const mem=(k,v)=>{try{if(v===undefined)return localStorage.getItem('va-'+k)||'';localStorage.setItem('va-'+k,v)}catch{return''}};let logo=null,filL=null,filR='';
+/* filigran: logo, desenin üstüne yarı saydam basılır. Beyaz zeminli logoda zemin saydamlaştırılır */
+const filS=()=>({y:$('fy').value,b:+$('fb').value/100,o:+$('fo').value/100,r:$('fr').value}),bant=(h,dx,dy)=>Math.round(Math.min(h*.2,Math.max(18,Math.min(32,h/dy*25.4*.06))/25.4*dx));
+function filLogo(r){if(filL&&filR===r)return filL;const c=mk(logo.naturalWidth,logo.naturalHeight),x=c.getContext('2d');x.drawImage(logo,0,0);const d=x.getImageData(0,0,c.width,c.height),p=d.data;let op=true;for(let i=3;i<p.length;i+=4)if(p[i]<250){op=false;break}
+ const w=c.width,ks=[0,w-1,(c.height-1)*w,c.height*w-1].every(i=>Math.min(p[i*4],p[i*4+1],p[i*4+2])>238);
+ for(let i=0;i<p.length;i+=4){if(op&&ks){const a=255-Math.min(p[i],p[i+1],p[i+2]);if(a)for(let k=0;k<3;k++)p[i+k]=255-(255-p[i+k])*255/a;p[i+3]=a}if(r){const v=r==='#ffffff'?255:0;p[i]=p[i+1]=p[i+2]=v}}x.putImageData(d,0,0);filR=r;return filL=c}
+// X,Y,w,h: filigranın basılacağı alan
+function filBas(x,X,Y,w,h,f=filS()){if(!logo||f.y==='')return;const l=filLogo(f.r),k=Math.min(w*f.b/l.width,h*.92/l.height),lw=l.width*k,lh=l.height*k,p=Math.min(w-lw,w*.04*2)/2;x.save();x.beginPath();x.rect(X,Y,w,h);x.clip();x.globalAlpha=f.o;x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(l,X+p+(w-lw-2*p)*+f.y,Y+(h-lh)/2,lw,lh);x.restore()}
+function filO(){const f=filS(),a=f.y!=='';$('fa').hidden=!a||!logo;$('fn').textContent=a&&!logo?'Filigran için önce yukarıdan logo ekleyin.':'';$('fbn').textContent='%'+$('fb').value;$('fon').textContent='%'+$('fo').value;if(!a||!logo||typeof work==='undefined'||!work)return;
+ const[dx,dy]=res(),W=num('cw')/2.54*dx,H=num('ch')/2.54*dy;if(!(W>0&&H>0))return;const c=$('fc'),k=640/Math.max(W,H);c.width=Math.round(W*k);c.height=Math.round(H*k);const x=c.getContext('2d'),b=bant(H,dx,dy)*k,h=c.height-b,rw=W0*k,rh=H0*k;x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.save();x.beginPath();x.rect(0,0,c.width,h);x.clip();if(rw>3&&rh>3)for(let y=0;y<h;y+=rh)for(let z=0;z<c.width;z+=rw)x.drawImage(work,z,y,rw,rh);x.restore();filBas(x,0,0,c.width,h,f)}
+const setL=u=>{$('lgx').hidden=$('lgi').hidden=!u;$('lgb').textContent=u?'Logoyu değiştir':'Logo ekle';if(!u){logo=null;filL=null;filO();return}const i=new Image;i.onload=()=>{logo=i;filL=null;filO()};i.onerror=()=>{say('Logo okunamadı. PNG veya JPG deneyin.');setL('')};i.src=u;$('lgi').src=u};
+try{clip=JSON.parse(mem('clip')||'null')}catch{}cInfo();try{kitap=JSON.parse(mem('kitap')||'{}')}catch{}$('brand').value=mem('brand');$('brand').onchange=()=>mem('brand',$('brand').value.trim());setL(mem('logo'));
+try{const f=JSON.parse(mem('fil')||'null');if(f){$('fy').value=f.y;$('fb').value=f.b*100;$('fo').value=f.o*100;$('fr').value=f.r}}catch{}for(const k of['fy','fb','fo','fr'])$(k).addEventListener('input',()=>{mem('fil',JSON.stringify(filS()));filO()});for(const k of['cs','cw','ch','dpi'])$(k).addEventListener('change',()=>setTimeout(filO));
 $('lgb').onclick=()=>$('lgf').click();$('lgx').onclick=()=>{setL('');mem('logo','')};
 $('lgf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const u=URL.createObjectURL(f),i=new Image;try{i.src=u;await i.decode();const w=i.naturalWidth||1000,h=i.naturalHeight||1000,s=/svg/.test(f.type)?1400/Math.max(w,h):Math.min(1,1400/Math.max(w,h)),c=mk(Math.round(w*s),Math.round(h*s));c.getContext('2d').drawImage(i,0,0,c.width,c.height);const d=c.toDataURL('image/png');setL(d);mem('logo',d)}catch{say('Logo okunamadı. PNG veya JPG deneyin.')}URL.revokeObjectURL(u)};
 /* ---------- kodlu CAD ---------- */
@@ -1598,7 +1667,7 @@ $('cad').onclick=()=>job(async()=>{const l=chosen(),[dx,dy]=res(),cw=num('cw'),c
  if(W>60000||W*H*3>3.9e9)return say('Bu ölçü bu dpi için çok büyük. Daha küçük bir ölçü girin.');
  const mode=$('rep').value==='tek'?'duz':$('rep').value,groups=one?[l]:l.map(v=>[v]),mm=v=>v/25.4*dx,o=await target(uniq(groups.map(q=>safe(`${code}-${one&&l.length>1?'kartela':q[0].n}-${nf(cw)}x${nf(ch)}cm`.replace(/,/g,'.')))));if(!o)return;
  await document.fonts?.ready;const F='"Hanken Grotesk",Arial,sans-serif';
- for(let k=0;k<groups.length;k++){const G=groups[k],n=G.length,cols=n<2?1:Math.max(1,Math.min(n,Math.round(Math.sqrt(n*cw/ch)))),rowsN=Math.ceil(n/cols),gap=n>1?Math.round(mm(8)):0,w=Math.floor((W-gap*(cols-1))/cols),h=Math.floor((H-gap*(rowsN-1))/rowsN),band=Math.round(Math.min(h*.2,mm(Math.max(18,Math.min(32,h/dy*25.4*.06))))),ph=h-band;
+ for(let k=0;k<groups.length;k++){const G=groups[k],n=G.length,cols=n<2?1:Math.max(1,Math.min(n,Math.round(Math.sqrt(n*cw/ch)))),rowsN=Math.ceil(n/cols),gap=n>1?Math.round(mm(8)):0,w=Math.floor((W-gap*(cols-1))/cols),h=Math.floor((H-gap*(rowsN-1))/rowsN),band=bant(h,dx,dy),ph=h-band;
   // hücre rapordan küçükse yalnız gereken bölge boyanır
   const all=w>W0||ph>H0,rw=all?W0:w,rh=all?H0:ph,art=G.map(()=>mk(rw,rh)),ax=art.map(a=>a.getContext('2d'));
   await render(G,(i,im,y)=>ax[i].putImageData(im,0,y),rw,rh);
@@ -1606,10 +1675,10 @@ $('cad').onclick=()=>job(async()=>{const l=chosen(),[dx,dy]=res(),cw=num('cw'),c
   for(let y=0;y<H;y+=st){const sh=Math.min(st,H-y);strip2.width=W;strip2.height=sh;x.fillStyle='#fff';x.fillRect(0,0,W,sh);x.translate(0,-y);
    G.forEach((v,i)=>{const X=(i%cols)*(w+gap),Y=(i/cols|0)*(h+gap);if(Y+h<=y||Y>=y+sh)return;
     x.save();x.beginPath();x.rect(X,Y,w,ph);x.clip();x.imageSmoothingEnabled=false;
-    for(let a=-1;a*rw<w;a++)for(let b=-1;b*rh<ph;b++){const px=X+a*rw+(mode==='tugla'&&b&1?Math.round(rw/2):0),py=Y+b*rh+(mode==='yarim'&&a&1?Math.round(rh/2):0);if(py+rh>y&&py<y+sh)x.drawImage(art[i],px,py)}x.restore();
+    for(let a=-1;a*rw<w;a++)for(let b=-1;b*rh<ph;b++){const px=X+a*rw+(mode==='tugla'&&b&1?Math.round(rw/2):0),py=Y+b*rh+(mode==='yarim'&&a&1?Math.round(rh/2):0);if(py+rh>y&&py<y+sh)x.drawImage(art[i],px,py)}x.restore();filBas(x,X,Y,w,ph);
     const B=Y+ph;if(B+band>y){x.save();x.beginPath();x.rect(X,B,w,band);x.clip();x.fillStyle='#111';x.textBaseline='alphabetic';const pad=band*.16;let tx=X+pad;const pc=colsOf(v);if(logo){const lh=band*.76,s=Math.min(lh/logo.naturalHeight,w*.24/logo.naturalWidth),lw=logo.naturalWidth*s;x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(logo,tx,B+(band-logo.naturalHeight*s)/2,lw,logo.naturalHeight*s);tx+=lw+pad*1.4}const q=pc.length,cs=Math.min(band*.42,w*.42/Math.max(1,q)),cx=X+w-pad-cs*q,mw=(q?cx:X+w)-tx-pad;
      x.font=`700 ${band*.36}px ${F}`;x.fillText(`${code} / ${v.n}`,tx,B+band*.47,mw);x.font=`400 ${band*.2}px ${F}`;x.fillText(`${br?br+', ':''}${nf(cw)} × ${nf(ch)} cm, ${nf(dx,2)} dpi, 1:1`,tx,B+band*.8,mw);
-     pc.forEach((c,j)=>{x.fillStyle=hx(c);x.fillRect(cx+j*cs,B+band*.16,cs*.92,band*.42);x.fillStyle='#111';x.font=`400 ${Math.min(band*.16,cs*.22)}px ${F}`;x.fillText(hx(c).toUpperCase(),cx+j*cs,B+band*.8,cs*.92)});x.restore()}});
+     pc.forEach((c,j)=>{x.fillStyle=hx(c);x.fillRect(cx+j*cs,B+band*.16,cs*.92,band*.42);x.fillStyle='#111';x.font=`400 ${Math.min(band*.16,cs*.22)}px ${F}`;x.fillText(kodu(hx(c))||hx(c).toUpperCase(),cx+j*cs,B+band*.8,cs*.92)});x.restore()}});
    x.setTransform(1,0,0,1,0,0);await o[k].add(rgb(x.getImageData(0,0,W,sh).data));busy(`CAD ${k+1}/${groups.length} hazırlanıyor… %${Math.round((y+sh)/H*100)}`);await rest()}
   art.forEach(a=>a.width=1);await o[k].end()}
  done(o,groups.length);if($('aa').checked)store(true)});
@@ -1653,7 +1722,7 @@ const te=new TextEncoder,td=new TextDecoder,b64=u=>btoa(String.fromCharCode(...u
 const enc=async(k,d)=>{const iv=rb(12);return new Blob([iv,await crypto.subtle.encrypt({name:'AES-GCM',iv},k,d)])},dec=async(k,u)=>new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:u.subarray(0,12)},k,u.subarray(12)));
 const pool=async(l,n,f)=>{let i=0;await Promise.all(Array.from({length:Math.min(n,l.length)},async()=>{while(i<l.length){const k=i++;await f(l[k],k)}}))};
 async function tiles(){if(tl)return tl;const S1=1024,o=[];for(let y=0;y<H0;y+=S1)for(let x=0;x<W0;x+=S1)o.push({x,y,w:Math.min(S1,W0-x),h:Math.min(S1,H0-y)});let n=0;
- await pool(o,4,async t=>{const c=mk(t.w,t.h);c.getContext('2d').drawImage(src,-t.x,-t.y);t.b=await blobOf(c,'image/webp',1);c.width=1;busy(`Desen sıkıştırılıyor… %${Math.round(++n/o.length*100)}`)});return tl=o}
+ await pool(o,4,async t=>{const c=mk(t.w,t.h);ciz(c.getContext('2d'),src,-t.x,-t.y);t.b=await blobOf(c,'image/webp',1);c.width=1;busy(`Desen sıkıştırılıyor… %${Math.round(++n/o.length*100)}`)});return tl=o}
 const blobOf=(c,t,q)=>new Promise((r,j)=>c.toBlob(b=>b?r(b):j(Error('blob')),t,q));
 async function mkVad(m,ts,key,sid=''){const parts=[],idx=[];let off=0;for(const t of ts){const b=key?await enc(key,await t.b.arrayBuffer()):t.b;idx.push([t.x,t.y,t.w,t.h,off,b.size]);off+=b.size;parts.push(b)}
  const j=te.encode(JSON.stringify({...m,tiles:idx})),mb=key?await enc(key,j):new Blob([j]),h=new Uint8Array(17);h.set(te.encode('VAD1'));h[4]=key?1:0;h.set(te.encode(sid.padEnd(8).slice(0,8)),5);new DataView(h.buffer).setUint32(13,mb.size);return new Blob([h,mb,...parts],{type:'application/octet-stream'})}
@@ -1661,7 +1730,7 @@ async function headVad(f){let u=new Uint8Array(await f.slice(0,98304).arrayBuffe
  if(e&&!stu.key)throw{u:'Bu dosya bir stüdyoya ait ve şifreli. Önce Arşiv bölümünden stüdyo girişi yapın.'};if(e&&sid!==stu.cfg.id)throw{u:'Bu dosya başka bir stüdyoya ait, açılamaz.'};
  if(17+n>u.length)u=new Uint8Array(await f.slice(0,17+n).arrayBuffer());if(u.length<17+n)throw{u:'Dosya eksik veya bozuk.'};let j=u.subarray(17,17+n);if(e)j=await dec(stu.key,j);return{m:JSON.parse(td.decode(j)),base:17+n,e}}
 async function readVad(f){if(f.tam)f=await f.tam();const{m,base,e}=await headVad(f),ts=[];let n=0;await pool(m.tiles,4,async([x,y,w,h,o,l],k)=>{let b=f.slice(base+o,base+o+l);if(e)b=new Blob([await dec(stu.key,new Uint8Array(await b.arrayBuffer()))],{type:'image/webp'});ts[k]={x,y,w,h,b};busy(`Dosya okunuyor… %${Math.round(++n/m.tiles.length*100)}`)});return{m,ts}}
-async function loadVad(m,ts){const c=mk(m.w,m.h),x=c.getContext('2d');await pool(ts,4,async t=>{const b=await createImageBitmap(t.b);x.drawImage(b,t.x,t.y);b.close()});
+async function loadVad(m,ts){const c=yeni(m.w,m.h);await pool(ts,4,async t=>{const b=await createImageBitmap(t.b);koy(c,b,t.x,t.y);b.close()});
  isSample='';setSource(c,m.name,...m.dpi);tl=ts;osz=m.osz||0;S=JSON.parse(m.st);manual=!!S.m;pick();$('code').value=m.code;$('tags').value=m.tags.join(', ');const{tiles:_,...r}=m;sf=new File([await mkVad(r,ts)],m.code+'.vad');reAn();ui();draw();sugg()}
 const thumbOf=()=>{const w=mk(prev.width,prev.height);w.getContext('2d').putImageData(show(ZP,S.vars[S.cur],new ImageData(w.width,w.height)),0,0);return shrink(w,360).toDataURL('image/jpeg',.8)};
 const metaNow=()=>({code:cod(),tags:tags(),n:S.vars.length,w:W0,h:H0,dpi:[dpiX,dpiY],name:label,osz,st:copy(),img:thumbOf()});
@@ -1669,7 +1738,7 @@ const mb=n=>n>=1e6?nf(n/1e6)+' MB':Math.max(1,Math.round(n/1e3))+' KB';
 async function openVad(f){busy('Dosya açılıyor…');try{const{m,ts}=await readVad(f);await loadVad(m,ts);say(m.code+' açıldı.');return true}catch(e){console.error(e);say(e.u||'VAD dosyası açılamadı.')}finally{busy()}}
 $('vx').onclick=()=>job(async()=>{if(self!==top){$('ov').hidden=false;return}const b=await mkVad(metaNow(),await tiles(),stu.key,stu.cfg?.id),a=E('a',{href:URL.createObjectURL(b),download:safe(cod())+'.vad'});a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e4);say(`VAD dosyası ${mb(b.size)}${osz?' (orijinal '+mb(osz)+')':''}. ${stu.key?'Yalnızca bu stüdyonun kullanıcıları açabilir.':'Şifresiz, Varyant Atölyesi olan herkes açabilir.'}`)});
 /* ---------- giriş ve lisans: sunucuda doğrulanır ---------- */
-let ses=null;const VER='2026.12.28.6',API='https://nxsrrxycixzgvrgammwg.supabase.co',PUB='sb_publishable_dx14fsf6y9UJIS7-Ucx-cQ_hcABNBC1',web=(!!MS||/^https?:$/.test(location.protocol))&&self===top;
+let ses=null;const VER='2026.12.28.7',API='https://nxsrrxycixzgvrgammwg.supabase.co',PUB='sb_publishable_dx14fsf6y9UJIS7-Ucx-cQ_hcABNBC1',web=(!!MS||/^https?:$/.test(location.protocol))&&self===top;
 const rpc=async(fn,b={})=>{const c=new AbortController,t=setTimeout(()=>c.abort(),15000);try{const r=await fetch(API+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:PUB,'Content-Type':'application/json'},body:JSON.stringify(b),signal:c.signal});if(!r.ok)throw Error('sunucu '+r.status);return r.status===204?null:await r.json()}finally{clearTimeout(t)}};
 const trd=s=>s.split('-').reverse().join('.'),today=()=>{const d=new Date;return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
 // internetsiz çalışma: son doğrulamadan sonra en çok 7 gün
@@ -1700,7 +1769,7 @@ const rd=async(d,n)=>(await d.getFileHandle(n)).getFile(),wr=async(d,n,b)=>{cons
 const readCfg=async()=>{try{return JSON.parse(await(await rd(stu.dir,CF)).text())}catch(e){if(e.name==='NotFoundError')return null;throw e}},saveCfg=c=>wr(stu.dir,CF,JSON.stringify(c,null,1));
 const same=(a,b)=>a.toLocaleLowerCase('tr')===b.toLocaleLowerCase('tr');
 const who=()=>{$('who').textContent=stu.key?`${stu.cfg.name}: ${stu.u} (${ROL[stu.role]||stu.role}). ${stu.lic.ok?'Kayıtlar ortak arşive gider.':stu.lic.t+RO}`:ses?'Ortak arşiv için Arşiv düğmesinden stüdyo klasörünü seçin.':'Ortak arşiv için Arşiv düğmesinden stüdyo girişi yapın.'};
-const enter=async(raw,u,role)=>{stu.lic=await licOf();stu.raw=raw;stu.key=await impK(raw);stu.u=u;stu.role=role;who()};
+const enter=async(raw,u,role)=>{stu.lic=await licOf();stu.raw=raw;stu.key=await impK(raw);stu.u=u;stu.role=role;who();kitapAl()};
 const leave=()=>{stu.key=stu.raw=stu.u=null;stu.role='';hc.clear();who()};
 const hc=new Map;let smode='';
 const inp=(l,o)=>{const i=E('input',{className:'t',required:true,...o});return[E('label',{},l,i),i]};
@@ -1772,6 +1841,7 @@ function sample(t){const N=1600,c=mk(N,N),x=c.getContext('2d'),R=rnd(21);
  return c}
 const useS=t=>{isSample=t;$('samp').value='';setSource(sample(t),t==='etnik'?'ETNIK-01':'CICEK-01',150)};
 $('samp').onchange=async e=>{const v=e.target.value;if(!v)return;await flush();useS(v)};
+const yan=k=>{$('app').classList.toggle('kapali',k);$('pk').setAttribute('aria-expanded',!k);$('pk').title=k?'Araçları göster':'Araçları gizle';$('pk').firstChild.textContent=k?'‹':'›'};yan(mem('yan')==='1');$('pk').onclick=()=>{const k=!$('app').classList.contains('kapali');yan(k);mem('yan',k?'1':'')};
 const ro=new ResizeObserver(()=>fit());ro.observe($('view'));
 sugg();const start=d=>{useS(d?.s==='etnik'?'etnik':'cicek');if(d?.S?.base?.length){S=d.S;reAn()}else{$('gen').click();hist=[];btns();S.cur=0}ui();draw();const l=mem('last');if(l)tx('readonly',m=>m.get(l)).then(a=>a&&recall(a,true)).catch(()=>{})};
 addEventListener('visibilitychange',()=>{if(document.hidden)flush()});addEventListener('beforeunload',e=>{if(run)e.preventDefault()});
