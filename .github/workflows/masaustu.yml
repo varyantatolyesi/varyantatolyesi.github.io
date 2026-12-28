@@ -1,0 +1,40 @@
+name: Masaüstü sürüm
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['desktop/package.json', '.github/workflows/masaustu.yml']
+permissions:
+  contents: write
+concurrency: masaustu
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    defaults: { run: { working-directory: desktop, shell: bash } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci && node node_modules/electron/install.js
+      - run: npm run dist
+        env: { GH_TOKEN: '${{ github.token }}' }
+      - name: Kur
+        shell: pwsh
+        run: |
+          $f = Get-ChildItem cikti/Varyant-Atolyesi-Kurulum-*.exe | Select-Object -First 1
+          Start-Process $f.FullName -ArgumentList '/S' -Wait
+          $x = Get-ChildItem "$env:LOCALAPPDATA/Programs" -Recurse -Filter VaryantAtolyesi.exe | Select-Object -First 1
+          if (-not $x) { throw 'kurulmadı' }
+          "PROGRAM=$($x.FullName)" >> $env:GITHUB_ENV
+          Write-Output "::notice::Kuruldu: $($x.FullName), kısayol: $(Test-Path ([Environment]::GetFolderPath('Desktop') + '/Varyant Atölyesi.lnk')), kurulum dosyası $([math]::Round($f.Length/1MB)) MB"
+      - name: Kurulu programı dene
+        run: |
+          node test.js "$PROGRAM" > sonuc.txt 2>&1; k=$?; cat sonuc.txt
+          echo "::notice::$(sed ':a;N;$!ba;s/\r//g;s/\n/%0A/g' sonuc.txt | cut -c1-3500)"; exit $k
+      - name: Yayınla
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          v="v$(node -p "require('./package.json').version")"
+          if gh release view "$v" >/dev/null 2>&1; then echo "::notice::$v zaten yayında"; exit 0; fi
+          gh release create "$v" cikti/Varyant-Atolyesi-Kurulum-*.exe cikti/*.blockmap cikti/latest.yml --target "$GITHUB_SHA" --title "Varyant Atölyesi $v" --notes "Windows kurulum dosyası (deneme sürümü)."

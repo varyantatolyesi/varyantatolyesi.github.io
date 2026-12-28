@@ -1,0 +1,68 @@
+{
+  "name": "varyant-atolyesi",
+  "productName": "Varyant Atölyesi",
+  "version": "1.0.0",
+  "description": "Desen varyant programı",
+  "author": "Varyant Atölyesi",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "www": "node www.js",
+    "dist": "node www.js && electron-builder --win nsis --x64 --publish never"
+  },
+  "dependencies": {
+    "electron-updater": "6.8.11"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0",
+    "playwright-core": "1.66.1"
+  },
+  "build": {
+    "appId": "io.github.varyantatolyesi",
+    "productName": "Varyant Atölyesi",
+    "directories": {
+      "output": "cikti",
+      "buildResources": "kaynak"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "www/**"
+    ],
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "varyantatolyesi",
+        "repo": "varyantatolyesi.github.io"
+      }
+    ],
+    "fileAssociations": [
+      {
+        "ext": "vad",
+        "name": "Varyant Atölyesi deseni",
+        "role": "Editor"
+      }
+    ],
+    "electronLanguages": [
+      "tr",
+      "en-US"
+    ],
+    "win": {
+      "icon": "kaynak/icon.png",
+      "artifactName": "Varyant-Atolyesi-Kurulum-${version}.${ext}",
+      "executableName": "VaryantAtolyesi"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": "always",
+      "shortcutName": "Varyant Atölyesi",
+      "language": "1055",
+      "installerLanguages": [
+        "tr_TR"
+      ],
+      "deleteAppDataOnUninstall": false
+    }
+  }
+}
