@@ -30,7 +30,7 @@ jobs:
           Write-Output "::notice::Kuruldu: $($x.FullName), kısayol: $(Test-Path ([Environment]::GetFolderPath('Desktop') + '/Varyant Atölyesi.lnk')), kurulum dosyası $([math]::Round($f.Length/1MB)) MB"
       - name: Kurulu programı dene
         run: |
-          node test.js "$PROGRAM" > sonuc.txt 2>&1; k=$?; cat sonuc.txt
+          k=0; node test.js "$PROGRAM" > sonuc.txt 2>&1 || k=$?; cat sonuc.txt
           echo "::notice::$(sed ':a;N;$!ba;s/\r//g;s/\n/%0A/g' sonuc.txt | cut -c1-3500)"; exit $k
       - name: Yayınla
         env: { GH_TOKEN: '${{ github.token }}' }
