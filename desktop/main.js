@@ -3,7 +3,7 @@ const{nativeTheme}=require('electron'),cubuk=()=>nativeTheme.shouldUseDarkColors
 const TEST=process.env.VA_TEST||'';if(TEST)app.setPath('userData',path.join(TEST,'veri'));
 let win=null,bekleyen=null;const W=path.join(__dirname,'www'),HOST='app://varyant/';
 // sunucu, tarayıcı kimliğinde ASCII dışı harf (Atölyesi) olunca 500 döndürüyor
-app.userAgentFallback=app.userAgentFallback.replace(/[^\x20-\x7e]/g,'').replace(/VaryantAt\S*\//,'VaryantAtolyesi/');
+/* ekran kartı 3B desteklemezse giydirme işlemciyle çizilir */app.commandLine.appendSwitch('enable-unsafe-swiftshader');app.userAgentFallback=app.userAgentFallback.replace(/[^\x20-\x7e]/g,'').replace(/VaryantAt\S*\//,'VaryantAtolyesi/');
 protocol.registerSchemesAsPrivileged([{scheme:'app',privileges:{standard:true,secure:true,supportFetchAPI:true,codeCache:true}}]);
 const vad=a=>a.slice(1).find(x=>/\.vad$/i.test(x));
 if(!app.requestSingleInstanceLock())app.quit();else{
@@ -11,8 +11,8 @@ bekleyen=vad(process.argv)||null;
 app.on('second-instance',(_,a)=>{const f=vad(a);if(f)bekleyen=f;if(win){if(win.isMinimized())win.restore();win.focus();if(f)win.webContents.send('dosyaGeldi')}});
 app.on('window-all-closed',()=>app.quit());
 app.whenReady().then(async()=>{
- const MIME={'.js':'text/javascript; charset=utf-8','.wasm':'application/wasm','.woff2':'font/woff2','.html':'text/html; charset=utf-8','.svg':'image/svg+xml','.webmanifest':'application/manifest+json'};
- protocol.handle('app',async q=>{const u=new URL(q.url),y=decodeURIComponent(u.pathname),n=(y.match(/^\/(jxl|font)\/[\w.-]+$/)?.[0].replace(/^\/(\w+)\/.*/,'$1/')||'')+path.basename(y)||'index.html';try{return new Response(await fs.readFile(path.join(W,n)),{headers:{'content-type':MIME[path.extname(n)]||'application/octet-stream','content-security-policy':"default-src 'self' blob: data:; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self' blob: data: https://nxsrrxycixzgvrgammwg.supabase.co https://varyantatolyesi.github.io; object-src 'none'; frame-src 'none'"}})}catch{return new Response('',{status:404})}});
+ const MIME={'.gyd':'application/octet-stream','.jpg':'image/jpeg','.png':'image/png','.js':'text/javascript; charset=utf-8','.wasm':'application/wasm','.woff2':'font/woff2','.html':'text/html; charset=utf-8','.svg':'image/svg+xml','.webmanifest':'application/manifest+json'};
+ protocol.handle('app',async q=>{const u=new URL(q.url),y=decodeURIComponent(u.pathname),n=(y.match(/^\/(jxl|font|giydir)\/[\w.-]+$/)?.[0].replace(/^\/(\w+)\/.*/,'$1/')||'')+path.basename(y)||'index.html';try{return new Response(await fs.readFile(path.join(W,n)),{headers:{'content-type':MIME[path.extname(n)]||'application/octet-stream','content-security-policy':"default-src 'self' blob: data:; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self' blob: data: https://nxsrrxycixzgvrgammwg.supabase.co https://varyantatolyesi.github.io; object-src 'none'; frame-src 'none'"}})}catch{return new Response('',{status:404})}});
  // sayfaya yalnızca pano izni verilir
  session.defaultSession.setPermissionRequestHandler((_,p,cb)=>cb(['clipboard-sanitized-write','persistent-storage'].includes(p)));
  Menu.setApplicationMenu(null);
