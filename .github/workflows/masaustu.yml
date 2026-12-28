@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['desktop/package.json', '.github/workflows/masaustu.yml']
+    paths: ['desktop/**', '.github/workflows/masaustu.yml']
 permissions:
   contents: write
 concurrency: masaustu
