@@ -1449,7 +1449,7 @@ $('rst').onclick=()=>{mark();S.vars[S.cur].c=S.base.map(x=>[...x]);ui();draw()};
 $('k').oninput=()=>$('kn').textContent=$('k').value;
 $('k').onchange=async()=>{busy('Renkler ayrılıyor…');await rest();mark();regroup(kmeans(prev,+$('k').value));busy()};
 /* ---------- ekrandan renk alma: tarayıcı dışındaki pencereler dahil ---------- */
-const eye=async fn=>{if(!window.EyeDropper)return say('Ekrandan renk alma Chrome veya Edge ile bilgisayarda çalışır.');let r;try{r=await new EyeDropper().open()}catch(e){if(e.name!=='AbortError')say('Bu görünümde ekrandan renk alınamıyor. İndirilen sürümü Chrome veya Edge ile açın.');return}fn(un(r.sRGBHex))};
+const eye=async fn=>{if(window.masa?.renkAl){const r=await window.masa.renkAl();if(r.d)fn(un(r.d));else if(r.h!=='AbortError')say('Ekran görüntüsü alınamadı, tekrar deneyin.');return}if(!window.EyeDropper)return say('Ekrandan renk alma Chrome veya Edge ile bilgisayarda çalışır.');let r;try{r=await new EyeDropper().open()}catch(e){if(e.name!=='AbortError')say('Bu görünümde ekrandan renk alınamıyor. İndirilen sürümü Chrome veya Edge ile açın.');return}fn(un(r.sRGBHex))};
 const needSel=()=>{if(sel>=0&&sel<S.base.length)return true;say('Önce listeden değiştirmek istediğiniz rengi seçin.');return false};
 $('ed1').onclick=()=>{if(needSel()){const i=sel;eye(c=>{mark();S.vars[S.cur].c[i]=c;rows();draw()})}};
 $('ed2').onclick=()=>eye(c=>{mark();G().st[gs].c=c;gui();draw()});
@@ -1738,7 +1738,7 @@ const mb=n=>n>=1e6?nf(n/1e6)+' MB':Math.max(1,Math.round(n/1e3))+' KB';
 async function openVad(f){busy('Dosya açılıyor…');try{const{m,ts}=await readVad(f);await loadVad(m,ts);say(m.code+' açıldı.');return true}catch(e){console.error(e);say(e.u||'VAD dosyası açılamadı.')}finally{busy()}}
 $('vx').onclick=()=>job(async()=>{if(self!==top){$('ov').hidden=false;return}const b=await mkVad(metaNow(),await tiles(),stu.key,stu.cfg?.id),a=E('a',{href:URL.createObjectURL(b),download:safe(cod())+'.vad'});a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e4);say(`VAD dosyası ${mb(b.size)}${osz?' (orijinal '+mb(osz)+')':''}. ${stu.key?'Yalnızca bu stüdyonun kullanıcıları açabilir.':'Şifresiz, Varyant Atölyesi olan herkes açabilir.'}`)});
 /* ---------- giriş ve lisans: sunucuda doğrulanır ---------- */
-let ses=null;const VER='2026.12.28.7',API='https://nxsrrxycixzgvrgammwg.supabase.co',PUB='sb_publishable_dx14fsf6y9UJIS7-Ucx-cQ_hcABNBC1',web=(!!MS||/^https?:$/.test(location.protocol))&&self===top;
+let ses=null;const VER='2026.12.28.8',API='https://nxsrrxycixzgvrgammwg.supabase.co',PUB='sb_publishable_dx14fsf6y9UJIS7-Ucx-cQ_hcABNBC1',web=(!!MS||/^https?:$/.test(location.protocol))&&self===top;
 const rpc=async(fn,b={})=>{const c=new AbortController,t=setTimeout(()=>c.abort(),15000);try{const r=await fetch(API+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:PUB,'Content-Type':'application/json'},body:JSON.stringify(b),signal:c.signal});if(!r.ok)throw Error('sunucu '+r.status);return r.status===204?null:await r.json()}finally{clearTimeout(t)}};
 const trd=s=>s.split('-').reverse().join('.'),today=()=>{const d=new Date;return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
 // internetsiz çalışma: son doğrulamadan sonra en çok 7 gün

@@ -1,0 +1,21 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><title>Renk al</title><style>
+html,body{margin:0;height:100%;overflow:hidden;background:#000;cursor:crosshair;user-select:none;font:15px/1.4 "Segoe UI",system-ui,sans-serif}
+#g{position:fixed;inset:0;width:100vw;height:100vh;image-rendering:pixelated}
+#b{position:fixed;width:132px;pointer-events:none;border-radius:8px;overflow:hidden;box-shadow:0 0 0 2px #fff,0 0 0 4px #000,0 6px 20px #0008;background:#111;color:#fff}
+#b canvas{display:block;width:132px;height:132px;image-rendering:pixelated}#b div{height:34px}#b::after{content:'';position:absolute;left:58px;top:58px;width:12px;height:12px;border:2px solid #fff;outline:1px solid #000}
+#i{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:#111;color:#fff;border:1px solid #fff6;border-radius:8px;padding:8px 14px;pointer-events:none;white-space:nowrap}#i.alt{top:auto;bottom:16px}
+kbd{font:inherit;font-weight:700;background:#fff;color:#111;border-radius:4px;padding:0 6px}[hidden]{display:none!important}
+</style></head><body><canvas id="g"></canvas><div id="b" hidden><canvas id="z" width="11" height="11"></canvas><div id="r"></div></div>
+<div id="i">Almak istediğiniz renge tıklayın. <kbd>Boşluk</kbd> <span id="t">programı gizler</span>, <kbd>Esc</kbd> vazgeçer.</div>
+<script>
+const $=i=>document.getElementById(i),g=$('g'),z=$('z').getContext('2d');let im=null;
+const hx=(x,y)=>{const k=(y*im.width+x)*4,d=im.data;return'#'+[d[k],d[k+1],d[k+2]].map(v=>v.toString(16).padStart(2,'0')).join('')};
+const yer=e=>[Math.min(im.width-1,Math.max(0,Math.floor(e.clientX/innerWidth*im.width))),Math.min(im.height-1,Math.max(0,Math.floor(e.clientY/innerHeight*im.height)))];
+// ana süreç BGRA verir
+secici.gorsel(({w,h,u,gizli})=>{const d=new Uint8ClampedArray(w*h*4);for(let i=0;i<d.length;i+=4){d[i]=u[i+2];d[i+1]=u[i+1];d[i+2]=u[i];d[i+3]=255}im=new ImageData(d,w,h);g.width=w;g.height=h;g.getContext('2d').putImageData(im,0,0);$('t').textContent=gizli?'programı geri getirir':'programı gizler';requestAnimationFrame(()=>requestAnimationFrame(()=>secici.hazir()))});
+addEventListener('mousemove',e=>{if(!im)return;const[x,y]=yer(e);z.fillStyle='#000';z.fillRect(0,0,11,11);z.drawImage(g,x-5,y-5,11,11,0,0,11,11);$('r').style.background=hx(x,y);const b=$('b');b.hidden=false;b.style.left=(e.clientX+160>innerWidth?e.clientX-156:e.clientX+24)+'px';b.style.top=(e.clientY+200>innerHeight?e.clientY-190:e.clientY+24)+'px';$('i').classList.toggle('alt',e.clientY<90)});
+document.addEventListener('mouseleave',()=>$('b').hidden=true);
+addEventListener('mousedown',e=>{e.preventDefault();if(!im)return;if(e.button===0)secici.sec(hx(...yer(e)));else secici.iptal()});
+addEventListener('contextmenu',e=>e.preventDefault());
+addEventListener('keydown',e=>{if(e.key==='Escape')secici.iptal();if(e.code==='Space'){e.preventDefault();secici.gizle()}});
+</script></body></html>

@@ -1,4 +1,4 @@
-const{app,BrowserWindow,Menu,protocol,ipcMain,dialog,shell,session}=require('electron'),fs=require('fs/promises'),path=require('path'),crypto=require('crypto');
+const{app,BrowserWindow,Menu,protocol,ipcMain,dialog,shell,session,screen,desktopCapturer}=require('electron'),fs=require('fs/promises'),path=require('path'),crypto=require('crypto');
 const TEST=process.env.VA_TEST||'';if(TEST)app.setPath('userData',path.join(TEST,'veri'));
 let win=null,bekleyen=null;const W=path.join(__dirname,'www'),HOST='app://varyant/';
 // sunucu, tarayıcı kimliğinde ASCII dışı harf (Atölyesi) olunca 500 döndürüyor
@@ -27,6 +27,16 @@ app.whenReady().then(async()=>{
 })}
 function guncelle(){const{autoUpdater:u}=require('electron-updater');u.autoDownload=true;u.autoInstallOnAppQuit=true;u.on('error',e=>console.error('güncelleme',e?.message));u.on('update-downloaded',i=>win?.webContents.send('guncel',i.version));const b=()=>u.checkForUpdates().catch(()=>{});b();setInterval(b,4*36e5)}
 
+/* ---------- ekrandan renk alma: bütün monitörlerin görüntüsü alınır, her birinin üstünde seçim penceresi açılır ---------- */
+let sc=null;const bekle=ms=>new Promise(r=>setTimeout(r,ms));
+async function ekranlar(){const L=[];for(const[i,d]of screen.getAllDisplays().entries()){const k=d.scaleFactor,S=await desktopCapturer.getSources({types:['screen'],thumbnailSize:{width:Math.round(d.size.width*k),height:Math.round(d.size.height*k)}}),s=S.find(q=>q.display_id===String(d.id))||S[i];if(!s||s.thumbnail.isEmpty())continue;const{width:w,height:h}=s.thumbnail.getSize(1);L.push({d,v:{w,h,u:s.thumbnail.toBitmap({scaleFactor:1})}})}if(!L.length)throw Error('ekran okunamadı');return L}
+const scGoster=async()=>{const L=await ekranlar();if(!sc)return;for(const{d,v}of L){let p=sc.p.get(d.id);if(!p){p=new BrowserWindow({...d.bounds,show:false,frame:false,resizable:false,movable:false,minimizable:false,maximizable:false,skipTaskbar:true,hasShadow:false,enableLargerThanScreen:true,backgroundColor:'#000',webPreferences:{preload:path.join(__dirname,'secici-preload.js'),contextIsolation:true,sandbox:true}});p.dn=d.id;sc.p.set(d.id,p);p.setAlwaysOnTop(true,'screen-saver');p.on('closed',()=>scBitir(null));await p.loadURL(HOST+'secici.html');if(!sc)return}p.setBounds(d.bounds);p.webContents.send('gorsel',{...v,gizli:sc.gizli})}};
+function scBitir(h){if(!sc)return;const s=sc;sc=null;for(const p of s.p.values())if(!p.isDestroyed())p.destroy();if(win){if(s.gizli)win.show();win.focus()}s.r(h)}
+const scP=e=>sc&&[...sc.p.values()].find(p=>!p.isDestroyed()&&p.webContents===e.sender);
+ipcMain.on('sc-hazir',e=>{const p=scP(e);if(!p)return;p.show();p.setBounds(screen.getAllDisplays().find(d=>d.id===p.dn)?.bounds||p.getBounds());const u=sc.p.get(screen.getDisplayNearestPoint(screen.getCursorScreenPoint()).id);if(u&&!u.isDestroyed()&&u.isVisible())u.focus()});
+ipcMain.on('sc-sec',(e,h)=>{if(scP(e)&&/^#[0-9a-f]{6}$/.test(h))scBitir(h)});ipcMain.on('sc-iptal',e=>{if(scP(e))scBitir(null)});
+ipcMain.on('sc-gizle',async e=>{if(!scP(e)||sc.mesgul)return;sc.mesgul=true;sc.gizli=!sc.gizli;for(const p of sc.p.values())p.hide();if(sc.gizli)win.hide();else win.showInactive();await bekle(450);try{await scGoster()}catch{scBitir(null)}if(sc)sc.mesgul=false});
+
 /* ---------- klasör işlemleri: yalnızca kullanıcının seçtiği klasörlerin içinde ---------- */
 const kok=new Map,yaz=new Map,AY=()=>path.join(app.getPath('userData'),'ayar.json');
 const ayar=async()=>{try{return JSON.parse(await fs.readFile(AY(),'utf8'))}catch{return{}}};
@@ -34,7 +44,8 @@ const ekle=p=>{const id=crypto.randomUUID();kok.set(id,p);return{id,ad:path.base
 const yol=(id,ad)=>{const k=kok.get(id);if(!k)throw Error('klasör yok');if(ad===undefined)return k;if(typeof ad!=='string'||!ad||ad==='.'||ad==='..'||/[\\/:*?"<>|\0]/.test(ad))throw Error('geçersiz ad');return path.join(k,ad)};
 // dosya yok ile klasöre ulaşılamıyor ayrılır: ikincisinde yeni arşiv kurulmamalı
 const yokMu=async(id,e)=>{if(e?.code==='ENOENT')try{await fs.access(yol(id));return'NotFoundError'}catch{}return'Hata'};
-const H=(n,f)=>ipcMain.handle(n,async(e,...a)=>{if(!e.senderFrame?.url.startsWith(HOST))return{h:'Hata',m:'izin yok'};try{return{d:await f(...a)}}catch(x){return{h:x.ad||await yokMu(a[0],x).catch(()=>'Hata'),m:String(x?.message)}}});
+const H=(n,f)=>ipcMain.handle(n,async(e,...a)=>{if(e.sender!==win?.webContents||!e.senderFrame?.url.startsWith(HOST))return{h:'Hata',m:'izin yok'};try{return{d:await f(...a)}}catch(x){return{h:x.ad||await yokMu(a[0],x).catch(()=>'Hata'),m:String(x?.message)}}});
+H('renkAl',async()=>{if(sc)throw Object.assign(Error('açık'),{ad:'AbortError'});const h=await new Promise((r,j)=>{sc={r,p:new Map,gizli:false};scGoster().catch(e=>{scBitir(null);j(e)})});if(!h)throw Object.assign(Error('vazgeçildi'),{ad:'AbortError'});return h});
 H('surum',()=>app.getVersion());
 H('sec',async()=>{if(TEST)return ekle(process.env.VA_KLASOR);const r=await dialog.showOpenDialog(win,{title:'Klasör seçin',properties:['openDirectory','createDirectory']});if(r.canceled)throw Object.assign(Error('vazgeçildi'),{ad:'AbortError'});return ekle(r.filePaths[0])});
 H('hatirla',async id=>{const a=await ayar();a.studyo=yol(id);await fs.mkdir(app.getPath('userData'),{recursive:true});await fs.writeFile(AY(),JSON.stringify(a))});
