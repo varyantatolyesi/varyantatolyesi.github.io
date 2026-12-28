@@ -1,4 +1,5 @@
 const{app,BrowserWindow,Menu,protocol,ipcMain,dialog,shell,session,screen,desktopCapturer}=require('electron'),fs=require('fs/promises'),path=require('path'),crypto=require('crypto');
+const{nativeTheme}=require('electron'),cubuk=()=>nativeTheme.shouldUseDarkColors?{color:'#212121',symbolColor:'#ececec',height:41}:{color:'#e9e9e9',symbolColor:'#1b1b1b',height:41};
 const TEST=process.env.VA_TEST||'';if(TEST)app.setPath('userData',path.join(TEST,'veri'));
 let win=null,bekleyen=null;const W=path.join(__dirname,'www'),HOST='app://varyant/';
 // sunucu, tarayıcı kimliğinde ASCII dışı harf (Atölyesi) olunca 500 döndürüyor
@@ -10,17 +11,18 @@ bekleyen=vad(process.argv)||null;
 app.on('second-instance',(_,a)=>{const f=vad(a);if(f)bekleyen=f;if(win){if(win.isMinimized())win.restore();win.focus();if(f)win.webContents.send('dosyaGeldi')}});
 app.on('window-all-closed',()=>app.quit());
 app.whenReady().then(async()=>{
- const MIME={'.js':'text/javascript; charset=utf-8','.wasm':'application/wasm','.html':'text/html; charset=utf-8','.svg':'image/svg+xml','.webmanifest':'application/manifest+json'};
- protocol.handle('app',async q=>{const u=new URL(q.url),y=decodeURIComponent(u.pathname),n=(/^\/jxl\/[\w.-]+$/.test(y)?'jxl/':'')+path.basename(y)||'index.html';try{return new Response(await fs.readFile(path.join(W,n)),{headers:{'content-type':MIME[path.extname(n)]||'application/octet-stream','content-security-policy':"default-src 'self' blob: data:; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' blob: data: https://nxsrrxycixzgvrgammwg.supabase.co; object-src 'none'; frame-src 'none'"}})}catch{return new Response('',{status:404})}});
+ const MIME={'.js':'text/javascript; charset=utf-8','.wasm':'application/wasm','.woff2':'font/woff2','.html':'text/html; charset=utf-8','.svg':'image/svg+xml','.webmanifest':'application/manifest+json'};
+ protocol.handle('app',async q=>{const u=new URL(q.url),y=decodeURIComponent(u.pathname),n=(y.match(/^\/(jxl|font)\/[\w.-]+$/)?.[0].replace(/^\/(\w+)\/.*/,'$1/')||'')+path.basename(y)||'index.html';try{return new Response(await fs.readFile(path.join(W,n)),{headers:{'content-type':MIME[path.extname(n)]||'application/octet-stream','content-security-policy':"default-src 'self' blob: data:; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self' blob: data: https://nxsrrxycixzgvrgammwg.supabase.co https://varyantatolyesi.github.io; object-src 'none'; frame-src 'none'"}})}catch{return new Response('',{status:404})}});
  // sayfaya yalnızca pano izni verilir
  session.defaultSession.setPermissionRequestHandler((_,p,cb)=>cb(['clipboard-sanitized-write','persistent-storage'].includes(p)));
  Menu.setApplicationMenu(null);
- win=new BrowserWindow({width:1440,height:900,minWidth:900,minHeight:600,show:false,title:'Varyant Atölyesi',icon:path.join(W,'icon.png'),webPreferences:{preload:path.join(__dirname,'preload.js'),contextIsolation:true,sandbox:true,nodeIntegration:false,spellcheck:false}});
+ win=new BrowserWindow({width:1440,height:900,minWidth:900,minHeight:600,show:false,title:'Varyant Atölyesi',backgroundColor:nativeTheme.shouldUseDarkColors?'#2a2a2a':'#f3f3f3',titleBarStyle:'hidden',titleBarOverlay:cubuk(),icon:path.join(W,'icon.png'),webPreferences:{preload:path.join(__dirname,'preload.js'),contextIsolation:true,sandbox:true,nodeIntegration:false,spellcheck:false}});
  win.once('ready-to-show',()=>{win.maximize();win.show()});
  win.webContents.setWindowOpenHandler(({url})=>{if(/^https:/.test(url))shell.openExternal(url);return{action:'deny'}});
  win.webContents.on('will-navigate',(e,u)=>{if(!u.startsWith(HOST))e.preventDefault()});
  win.webContents.on('will-prevent-unload',e=>{if(dialog.showMessageBoxSync(win,{type:'warning',message:'Bir işlem sürüyor. Şimdi kapatırsanız yarım kalır.',buttons:['Bekle','Yine de kapat'],defaultId:0,cancelId:0})===1)e.preventDefault()});
  win.webContents.on('before-input-event',(e,k)=>{if(k.type==='keyDown'&&(k.key==='F5'||k.control&&k.key.toLowerCase()==='r')){e.preventDefault();win.webContents.reload()}});
+ nativeTheme.on('updated',()=>{try{win?.setTitleBarOverlay(cubuk())}catch{}});
  win.on('closed',()=>win=null);
  await win.loadURL(HOST);
  if(app.isPackaged&&!TEST)guncelle();
