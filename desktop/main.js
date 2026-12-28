@@ -25,7 +25,8 @@ app.whenReady().then(async()=>{
  await win.loadURL(HOST);
  if(app.isPackaged&&!TEST)guncelle();
 })}
-function guncelle(){const{autoUpdater:u}=require('electron-updater');u.autoDownload=true;u.autoInstallOnAppQuit=true;u.on('error',e=>console.error('güncelleme',e?.message));u.on('update-downloaded',i=>win?.webContents.send('guncel',i.version));const b=()=>u.checkForUpdates().catch(()=>{});b();setInterval(b,4*36e5)}
+function guncelle(){const{autoUpdater:u}=require('electron-updater');u.autoDownload=true;u.autoInstallOnAppQuit=true;u.on('error',e=>console.error('güncelleme',e?.message));u.on('update-downloaded',i=>{hazirSurum=i.version;win?.webContents.send('guncel',i.version)});const b=()=>hazirSurum||u.checkForUpdates().catch(()=>{});b();setInterval(b,18e5);win?.on('focus',()=>{if(Date.now()-sonBak>6e5){sonBak=Date.now();b()}})}
+let hazirSurum=null,sonBak=Date.now();
 
 /* ---------- ekrandan renk alma: bütün monitörlerin görüntüsü alınır, her birinin üstünde seçim penceresi açılır ---------- */
 let sc=null;const bekle=ms=>new Promise(r=>setTimeout(r,ms));
@@ -46,6 +47,10 @@ const yol=(id,ad)=>{const k=kok.get(id);if(!k)throw Error('klasör yok');if(ad==
 const yokMu=async(id,e)=>{if(e?.code==='ENOENT')try{await fs.access(yol(id));return'NotFoundError'}catch{}return'Hata'};
 const H=(n,f)=>ipcMain.handle(n,async(e,...a)=>{if(e.sender!==win?.webContents||!e.senderFrame?.url.startsWith(HOST))return{h:'Hata',m:'izin yok'};try{return{d:await f(...a)}}catch(x){return{h:x.ad||await yokMu(a[0],x).catch(()=>'Hata'),m:String(x?.message)}}});
 H('renkAl',async()=>{if(sc)throw Object.assign(Error('açık'),{ad:'AbortError'});const h=await new Promise((r,j)=>{sc={r,p:new Map,gizli:false};scGoster().catch(e=>{scBitir(null);j(e)})});if(!h)throw Object.assign(Error('vazgeçildi'),{ad:'AbortError'});return h});
+H('hazirSurum',()=>hazirSurum);H('guncelKur',()=>{if(hazirSurum)setImmediate(()=>require('electron-updater').autoUpdater.quitAndInstall(true,true))});
+/* ---------- arşiv sayımı ---------- */
+let sy=null;H('say',async id=>{if(sy)throw Error('sürüyor');const S=require('./sayim.js'),k=yol(id);await fs.access(k);sy={dur:false,rapor:null};let son=0;try{const R=await S.say(k,{dur:()=>sy.dur,ilerle:v=>{if(Date.now()-son>300){son=Date.now();win?.webContents.send('sayim',v)}}});sayRapor=S.rapor(R);return{dosya:R.dosya,bayt:R.bayt,boy:S.boy(R.bayt),kopya:R.kopya.dosya,kopyaBoy:S.boy(R.kopya.bayt),sorun:Object.values(R.sorun).reduce((a,q)=>a+q[0],0),okunamayan:R.okunamayan.length,bozuk:R.bozuk.length,sure:R.sure,durduruldu:R.durduruldu,tur:Object.entries(R.tur).sort((a,b)=>b[1][1]-a[1][1]).slice(0,6).map(([a,q])=>[a,q[0],S.boy(q[1])])}}finally{sy=null}});let sayRapor=null;
+H('sayDur',()=>{if(sy)sy.dur=true});H('sayKaydet',async()=>{if(!sayRapor)throw Error('rapor yok');let f;if(TEST)f=path.join(TEST,'rapor.html');else{const r=await dialog.showSaveDialog(win,{title:'Raporu kaydet',defaultPath:path.join(app.getPath('desktop'),'Arsiv sayim raporu.html'),filters:[{name:'Rapor',extensions:['html']}]});if(r.canceled)throw Object.assign(Error('vazgeçildi'),{ad:'AbortError'});f=r.filePath}await fs.writeFile(f,sayRapor);if(!TEST)shell.showItemInFolder(f);return f});
 H('surum',()=>app.getVersion());
 H('sec',async()=>{if(TEST)return ekle(process.env.VA_KLASOR);const r=await dialog.showOpenDialog(win,{title:'Klasör seçin',properties:['openDirectory','createDirectory']});if(r.canceled)throw Object.assign(Error('vazgeçildi'),{ad:'AbortError'});return ekle(r.filePaths[0])});
 H('hatirla',async id=>{const a=await ayar();a.studyo=yol(id);await fs.mkdir(app.getPath('userData'),{recursive:true});await fs.writeFile(AY(),JSON.stringify(a))});
