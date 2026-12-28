@@ -10,8 +10,8 @@ bekleyen=vad(process.argv)||null;
 app.on('second-instance',(_,a)=>{const f=vad(a);if(f)bekleyen=f;if(win){if(win.isMinimized())win.restore();win.focus();if(f)win.webContents.send('dosyaGeldi')}});
 app.on('window-all-closed',()=>app.quit());
 app.whenReady().then(async()=>{
- const MIME={'.html':'text/html; charset=utf-8','.svg':'image/svg+xml','.webmanifest':'application/manifest+json'};
- protocol.handle('app',async q=>{const u=new URL(q.url),n=path.basename(decodeURIComponent(u.pathname))||'index.html';try{return new Response(await fs.readFile(path.join(W,n)),{headers:{'content-type':MIME[path.extname(n)]||'application/octet-stream','content-security-policy':"default-src 'self' blob: data:; script-src 'self' 'unsafe-inline' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' blob: data: https://nxsrrxycixzgvrgammwg.supabase.co; object-src 'none'; frame-src 'none'"}})}catch{return new Response('',{status:404})}});
+ const MIME={'.js':'text/javascript; charset=utf-8','.wasm':'application/wasm','.html':'text/html; charset=utf-8','.svg':'image/svg+xml','.webmanifest':'application/manifest+json'};
+ protocol.handle('app',async q=>{const u=new URL(q.url),y=decodeURIComponent(u.pathname),n=(/^\/jxl\/[\w.-]+$/.test(y)?'jxl/':'')+path.basename(y)||'index.html';try{return new Response(await fs.readFile(path.join(W,n)),{headers:{'content-type':MIME[path.extname(n)]||'application/octet-stream','content-security-policy':"default-src 'self' blob: data:; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' blob: data: https://nxsrrxycixzgvrgammwg.supabase.co; object-src 'none'; frame-src 'none'"}})}catch{return new Response('',{status:404})}});
  // sayfaya yalnızca pano izni verilir
  session.defaultSession.setPermissionRequestHandler((_,p,cb)=>cb(['clipboard-sanitized-write','persistent-storage'].includes(p)));
  Menu.setApplicationMenu(null);

@@ -3,3 +3,4 @@ const fs=require('fs'),p=require('path'),d=p.join(__dirname,'www');fs.rmSync(d,{
 fs.copyFileSync(p.join(__dirname,'kaynak/icon.png'),p.join(d,'icon.png'));
 fs.copyFileSync(p.join(__dirname,'secici.html'),p.join(d,'secici.html'));
 for(const f of['index.html','icon.svg','manifest.webmanifest'])fs.copyFileSync(p.join(__dirname,'..',f),p.join(d,f));
+fs.cpSync(p.join(__dirname,'..','jxl'),p.join(d,'jxl'),{recursive:true});
