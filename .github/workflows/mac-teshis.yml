@@ -10,11 +10,21 @@ jobs:
         with: { name: mac, path: c, run-id: 52581704860, github-token: '${{ github.token }}' }
       - run: |
           hdiutil attach c/*.dmg -nobrowse -mountpoint /tmp/k >/dev/null; cp -R /tmp/k/*.app /Applications/
-          x="$(ls -d /Applications/Varyant*.app)"; ls "$x/Contents/Frameworks" "$x/Contents/MacOS" | tee >(xxd | grep -i 'c3\|cc' >&2); cat "$x/Contents/Info.plist" | head -60
-          codesign -dvv "$x" 2>&1; codesign -d --entitlements - "$x" 2>&1
-          for a in "" "--no-sandbox" "--in-process-gpu --disable-gpu"; do echo "##### [$a]"; (ELECTRON_ENABLE_LOGGING=1 ELECTRON_ENABLE_STACK_DUMPING=1 VA_TEST=/tmp/v$RANDOM "$x/Contents/MacOS/"* $a 2>&1 & p=$!; sleep 12; kill $p 2>/dev/null; wait $p; echo "cikis $?") | head -60; done
-          sleep 5; for f in $(ls -t ~/Library/Logs/DiagnosticReports/*.ips /Library/Logs/DiagnosticReports/*.ips 2>/dev/null | tr ' ' '?' | head -2); do echo "== $f"; python3 -c "
-          import json,sys
-          s=open(sys.argv[1]).read().split('\n',1)[1];d=json.loads(s);print(d.get('exception'),d.get('termination'),d.get('asi'))
-          t=d['threads'][d.get('faultingThread',0)]
-          for q in t['frames'][:30]:print(d['usedImages'][q['imageIndex']].get('name'),q.get('symbol'),q.get('imageOffset'))" $f; done
+          x="$(ls -d /Applications/Varyant*.app)"; set +e
+          mkdir /tmp/e; cd /tmp/e; npm init -y >/dev/null; npm i electron@45.8.2 @electron/asar >/dev/null 2>&1; node node_modules/electron/install.js
+          npx asar extract "$x/Contents/Resources/app.asar" /tmp/a
+          E=/tmp/e/node_modules/electron/dist/Electron.app/Contents/MacOS/Electron
+          dene(){ echo "##### $1"; shift; VA_TEST=/tmp/v$RANDOM "$@" >/tmp/o 2>&1 & p=$!; sleep 9; kill $p 2>/dev/null; wait $p 2>/dev/null; echo "cikis $? (143 = calisiyordu)"; grep -v 'gl/' /tmp/o | head -8; }
+          dene paketli "$x/Contents/MacOS/"*
+          dene paketsiz "$E" /tmp/a
+          cp -R /tmp/a /tmp/b; sed -i '' "s/titleBarOverlay:cubuk(),//" /tmp/b/main.js; dene cubuksuz "$E" /tmp/b
+          cp -R /tmp/a /tmp/d; sed -i '' "s/MAC?macMenu():null/null/" /tmp/d/main.js; dene menusuz "$E" /tmp/d
+          cp -R /tmp/a /tmp/f; sed -i '' "s/try{win?.setTitleBarOverlay(cubuk())}catch{}//;s/win.maximize();//" /tmp/f/main.js; dene buyutmesiz "$E" /tmp/f
+          sleep 6
+          cat > /tmp/r.py <<'P'
+          import json,glob,os
+          for f in sorted(glob.glob(os.path.expanduser('~/Library/Logs/DiagnosticReports/*.ips')),key=os.path.getmtime)[:2]:
+            print('==',f);d=json.loads(open(f).read().split('\n',1)[1]);print(d.get('exception'),d.get('termination'),d.get('asi'))
+            for q in d['threads'][d.get('faultingThread',0)]['frames'][:28]:print(d['usedImages'][q['imageIndex']].get('name'),q.get('symbol'),q.get('imageOffset'))
+          P
+          python3 /tmp/r.py
