@@ -9,7 +9,7 @@
   "scripts": {
     "www": "node www.js",
     "dist": "node www.js && electron-builder --win nsis --x64 --publish never",
-    "dist:mac": "node www.js && electron-builder --mac dmg --universal --publish never"
+    "dist:mac": "node www.js && electron-builder --mac dmg --universal --publish never -c.productName=\"Varyant Atolyesi\""
   },
   "dependencies": {
     "electron-updater": "6.8.11"
@@ -77,7 +77,16 @@
       ],
       "identity": "-",
       "hardenedRuntime": false,
-      "gatekeeperAssess": false
+      "gatekeeperAssess": false,
+      "extendInfo": {
+        "LSHasLocalizedDisplayName": true
+      },
+      "extraResources": [
+        {
+          "from": "kaynak/mac",
+          "to": "."
+        }
+      ]
     },
     "dmg": {
       "title": "Varyant Atölyesi ${version}",
