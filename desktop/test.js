@@ -59,5 +59,10 @@ const giris=async(g,u)=>{await g.fill('#lu',u);await g.fill('#lp','12345678');aw
  await g.locator('#ag').getByRole('button',{name:'Aç'}).click();await bek(2500);ok('ikinci bilgisayar açtı',(await g.inputValue('#tags'))==='eteği sulu',await g.innerText('#msg'));
  fs.renameSync(K,K+'x');await g.click('#aro');await bek(800);await a.close();
  ({a,g}=await ac('pc2'));await g.click('#aro');await bek(800);ok('klasöre ulaşılamayınca yeni arşiv kurmuyor',!fs.existsSync(K)&&/bağlanılamadı/.test(await g.innerText('#sbx')));fs.renameSync(K+'x',K);await g.getByRole('button',{name:'Yeniden dene'}).click();await bek(1500);ok('yeniden dene çalıştı',await g.locator('#ag article').count()===1);await a.close();
- ({a,g}=await ac('pc1',[p.join(K,v[0])]));await bek(2000);ok('VAD çift tıklamayla açılıyor',(await g.inputValue('#tags'))==='eteği sulu');await a.close();
+ ({a,g}=await ac('pc1',[p.join(K,v[0])]));await bek(2000);ok('VAD çift tıklamayla açılıyor',(await g.inputValue('#tags'))==='eteği sulu');
+ // varyant, aynı desenin değişen dosyasına renk ayrımıyla birlikte geçer
+ {const yap=ek=>g.evaluate(ek=>{const c=document.createElement('canvas');c.width=c.height=600;const x=c.getContext('2d');x.fillStyle='#f3ead8';x.fillRect(0,0,600,600);['#c8304f','#28407a','#e9a03b','#2f6b4a'].forEach((k,i)=>{x.fillStyle=k;for(let y=0;y<4;y++){x.beginPath();x.arc(90+i*140,90+y*140,30+i*8,0,7);x.fill()}});if(ek){x.fillStyle='#c8304f';x.fillRect(0,0,60,600)}return c.toDataURL('image/png').split(',')[1]},ek);
+  const ac2=async(n,ek)=>{await g.setInputFiles('#file',{name:n,mimeType:'image/png',buffer:Buffer.from(await yap(ek),'base64')});await bek(2500);await g.click('#pn [data-p=renk]')};
+  await ac2('asil.png',0);await g.click('#gen');await bek(600);await g.click('#ec');await bek(500);await ac2('degisen.png',1);const on=await g.inputValue('#em');await g.click('#ep');await bek(800);const m=await g.innerText('#msg');ok('varyant değişen dosyaya birebir geçti',on==='ayni'&&/birebir geçti/.test(m)&&await g.locator('#vars canvas').count()===2,on+' '+m)}
+ await a.close();
  console.log(hata?hata+' SORUN':'HEPSİ GEÇTİ');process.exit(hata?1:0)})().catch(e=>{console.error(e);process.exit(1)});
