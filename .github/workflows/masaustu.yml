@@ -8,7 +8,7 @@ on:
     paths: ['desktop/**', '.github/workflows/masaustu.yml']
 permissions:
   contents: write
-concurrency: masaustu-${{ github.ref }}
+concurrency: { group: "masaustu-${{ github.ref }}", cancel-in-progress: "${{ github.event_name == 'pull_request' }}" }
 jobs:
   windows:
     runs-on: windows-latest
@@ -42,7 +42,7 @@ jobs:
           if gh release view "$v" >/dev/null 2>&1; then echo "::notice::$v zaten yayında"; exit 0; fi
           gh release create "$v" cikti/Varyant-Atolyesi-Kurulum-*.exe cikti/*.blockmap cikti/latest.yml --target "$GITHUB_SHA" --title "Varyant Atölyesi $v" --notes "Windows kurulum dosyası (deneme sürümü)."
   mac:
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 40
     defaults: { run: { working-directory: desktop, shell: bash } }
     steps:
@@ -55,7 +55,7 @@ jobs:
         with: { name: mac, path: "desktop/cikti/*.dmg\ndesktop/cikti/*.blockmap\ndesktop/cikti/latest-mac.yml", if-no-files-found: error }
   mac-dene:
     needs: mac
-    strategy: { fail-fast: false, matrix: { makine: [macos-15, macos-15-intel] } }
+    strategy: { fail-fast: false, matrix: { makine: [macos-26, macos-26-intel] } }
     runs-on: ${{ matrix.makine }}
     timeout-minutes: 30
     defaults: { run: { working-directory: desktop, shell: bash } }
