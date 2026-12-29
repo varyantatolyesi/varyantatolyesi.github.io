@@ -11,7 +11,7 @@ async function ac(veri,arg=[]){fs.mkdirSync(p.join(T,veri),{recursive:true});
  const g=await a.firstWindow();g.on('pageerror',e=>ok('sayfa hatası',false,e.message));g.on('console',m=>{if(m.type()==='error')console.log('   konsol:',m.text().slice(0,200))});await g.reload();await bek(2500);return{a,g}}
 const giris=async(g,u)=>{await g.fill('#lu',u);await g.fill('#lp','12345678');await g.click('#lf button');await bek(1500)};
 (async()=>{
- // gerçek sunucu: yalnızca GitHub'daki Windows makinesinde, taklit devreye girmeden önce
+ // gerçek sunucu: yalnızca GitHub'daki Windows ve Mac makinelerinde, taklit devreye girmeden önce
  {const a=await _electron.launch({executablePath:exe||require('electron'),args:[...(exe?[]:[__dirname]),...(process.platform==='linux'?['--no-sandbox']:[])],env:{...process.env,VA_TEST:p.join(T,'gercek')}}),g=await a.firstWindow();await bek(5000);
   const ua=await g.evaluate(()=>navigator.userAgent);ok('kimlik bilgisi düz harf',/^[\x20-\x7e]+$/.test(ua)&&/VaryantAtolyesi|varyant-atolyesi/i.test(ua),ua.slice(-90));
   if(exe){ok('gerçek sunucu cevap verdi',await g.isVisible('#lb'),await g.innerText('#lm'));await g.fill('#lu','yok-boyle-biri');await g.fill('#lp','yanlis-sifre');await g.click('#lf button');await bek(4000);ok('gerçek sunucu yanlış girişi reddetti',/yanlış/.test(await g.innerText('#lm')),await g.innerText('#lm'))}
@@ -60,6 +60,10 @@ const giris=async(g,u)=>{await g.fill('#lu',u);await g.fill('#lp','12345678');aw
  fs.renameSync(K,K+'x');await g.click('#aro');await bek(800);await a.close();
  ({a,g}=await ac('pc2'));await g.click('#aro');await bek(800);ok('klasöre ulaşılamayınca yeni arşiv kurmuyor',!fs.existsSync(K)&&/bağlanılamadı/.test(await g.innerText('#sbx')));fs.renameSync(K+'x',K);await g.getByRole('button',{name:'Yeniden dene'}).click();await bek(1500);ok('yeniden dene çalıştı',await g.locator('#ag article').count()===1);await a.close();
  ({a,g}=await ac('pc1',[p.join(K,v[0])]));await bek(2000);ok('VAD çift tıklamayla açılıyor',(await g.inputValue('#tags'))==='eteği sulu');
+ // Mac: pencere düğmeleri başlığın üstüne binmez, menü kısayolları vardır, çift tıklama olayı deseni açar
+ if(process.platform==='darwin'){const y=await g.evaluate(()=>{const d=document.createElement('div');d.style.cssText='position:fixed;left:env(titlebar-area-x,0px)';document.body.append(d);const x=d.getBoundingClientRect().left;d.remove();const h=document.querySelector('header');return{x,h:h.querySelector('h1').getBoundingClientRect().left,sag:parseFloat(getComputedStyle(h).paddingRight),p3:matchMedia('(color-gamut: p3)').matches}});ok('pencere düğmelerine yer var',y.x>40&&y.h>=y.x&&y.sag<20,JSON.stringify(y));
+  ok('Mac menüsünde kopyala ve yapıştır',await a.evaluate(({Menu})=>['copy','paste','quit'].every(r=>Menu.getApplicationMenu()?.items.some(i=>i.submenu.items.some(q=>q.role?.toLowerCase()===r)))));
+  await g.fill('#tags','');await a.evaluate(({app},f)=>app.emit('open-file',{preventDefault(){}},f),p.join(K,v[0]));await bek(2500);ok('Finder olayı deseni açıyor',(await g.inputValue('#tags'))==='eteği sulu')}
  // varyant, aynı desenin değişen dosyasına renk ayrımıyla birlikte geçer
  {const yap=ek=>g.evaluate(ek=>{const c=document.createElement('canvas');c.width=c.height=600;const x=c.getContext('2d');x.fillStyle='#f3ead8';x.fillRect(0,0,600,600);['#c8304f','#28407a','#e9a03b','#2f6b4a'].forEach((k,i)=>{x.fillStyle=k;for(let y=0;y<4;y++){x.beginPath();x.arc(90+i*140,90+y*140,30+i*8,0,7);x.fill()}});if(ek){x.fillStyle='#c8304f';x.fillRect(0,0,60,600)}return c.toDataURL('image/png').split(',')[1]},ek);
   const ac2=async(n,ek)=>{await g.setInputFiles('#file',{name:n,mimeType:'image/png',buffer:Buffer.from(await yap(ek),'base64')});await bek(2500);await g.click('#pn [data-p=renk]')};

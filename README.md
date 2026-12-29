@@ -11,6 +11,8 @@ Chrome veya Edge ile açılmalıdır. Tüm hakları saklıdır.
 
 - `desktop/`: Windows masaüstü sürümü. Programın kendisi yine kökteki `index.html`'dir. `desktop/package.json` içindeki sürüm artırılınca GitHub kurulum dosyasını yapar, Windows'ta kurup dener ve yayınlar. Kurulu programlar yeni sürümü kendileri alır.
 
+- Mac sürümü aynı kaynaktan yapılır (`npm run dist:mac`, tek dosyada Apple çipli ve Intel Mac). GitHub iki tür Mac'te kurup dener, geçerse aynı sürüme ekler. Apple sertifikası olmadığı için ilk açılışta Mac izin ister ve güncelleme kendiliğinden kurulmaz: program yeni sürümü haber verir, kurulum dosyasını indirir.
+
 `jxl/`: kayıpsız JPEG XL sıkıştırma. ImageMagick (magick-wasm 0.0.47) kullanılır, lisansı aynı klasördedir. Her parça kaydedilmeden önce geri açılıp karşılaştırılır.
 
 `giydir/foto.js`: fotoğraf manken. Beyaz kıyafetli fotoğrafta kumaş seçilir, desen verilen cm ölçüsüne göre kumaşın gölgesi ve kıvrımıyla basılır. Hesap tarayıcıda yapılır, fotoğraf yalnız bu bilgisayarda (IndexedDB `va-foto`) saklanır.
