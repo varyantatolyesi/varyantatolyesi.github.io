@@ -3,7 +3,7 @@ on: { push: { branches: [claude/project-thread-r1wavq], paths: ['.github/workflo
 permissions: { contents: read }
 jobs:
   t:
-    runs-on: macos-26-intel
+    runs-on: macos-15-intel
     timeout-minutes: 6
     steps:
       - run: |
