@@ -1,0 +1,21 @@
+name: Mac teşhis (geçici)
+on: { push: { branches: [claude/project-thread-r1wavq], paths: ['.github/workflows/mac-teshis.yml'] } }
+permissions: { contents: read }
+jobs:
+  t:
+    runs-on: macos-26-intel
+    timeout-minutes: 6
+    steps:
+      - run: |
+          mkdir /tmp/e; cd /tmp/e; npm init -y >/dev/null; npm i electron@45.8.2 >/dev/null 2>&1; node node_modules/electron/install.js; system_profiler SPDisplaysDataType | head -30
+          cat > m.js <<'J'
+          const{app,BrowserWindow}=require('electron'),{execFileSync}=require('child_process'),fs=require('fs');app.commandLine.appendSwitch('enable-unsafe-swiftshader');
+          app.whenReady().then(async()=>{const w=new BrowserWindow({x:300,y:200,width:300,height:200,frame:false});await w.loadURL('data:text/html,<body style="margin:0;background:%2312ab7f">');w.setAlwaysOnTop(true,'screen-saver');await new Promise(r=>setTimeout(r,1500));
+          const gl=await w.webContents.executeJavaScript(`(()=>{const g=document.createElement('canvas').getContext('webgl2');if(!g)return 'WEBGL YOK';const e=g.getExtension('WEBGL_debug_renderer_info');return 'webgl '+g.getParameter(e?e.UNMASKED_RENDERER_WEBGL:g.RENDERER)})()`);console.log('SONUC',process.argv.slice(2).join(' '),gl);
+          if(process.env.RENK){execFileSync('/usr/sbin/screencapture',['-x','-t','png','-R','0,0,1024,768','/tmp/s.png']);const b=fs.readFileSync('/tmp/s.png').toString('base64');
+          console.log('SONUC renk',await w.webContents.executeJavaScript(`(async()=>{const o=[];for(const c of ['default','none']){const i=await createImageBitmap(new Blob([Uint8Array.from(atob('${b}'),c=>c.charCodeAt(0))],{type:'image/png'}),{colorSpaceConversion:c}),x=new OffscreenCanvas(i.width,i.height).getContext('2d');x.drawImage(i,0,0);o.push(c,i.width,[...x.getImageData(450,300,1,1).data].join())}return o.join(' ')})()`))}
+          app.exit(0)});setTimeout(()=>app.exit(3),15000);
+          J
+          E=node_modules/electron/dist/Electron.app/Contents/MacOS/Electron; set +e
+          RENK=1 $E m.js 2>&1 | grep SONUC
+          for a in "--use-angle=gl" "--use-angle=gl --ignore-gpu-blocklist" "--use-angle=metal --ignore-gpu-blocklist" "--use-angle=swiftshader" "--ignore-gpu-blocklist"; do $E m.js $a 2>&1 | grep -E 'SONUC' ; $E $a m.js 2>&1 | grep SONUC; done; sips -g profile /tmp/s.png
