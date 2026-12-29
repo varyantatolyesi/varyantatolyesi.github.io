@@ -38,8 +38,8 @@ export function ac(kutu,olay={}){
  // Büyüme en belirsiz kenardan en belirgine doğru ilerler, ikisi gerçek kenarda buluşur; beyaz kumaş açık fona taşmaz ----
  function sec(X,Y){const{w,h,lab:[L,A,B],et}=F,n=w*h,s=Math.round(Y)*w+Math.round(X);if(X<0||Y<0||X>=w||Y>=h)return;sakla();
   let l0=0,a0=0,b0=0,N=0;for(let v=-2;v<3;v++)for(let u=-2;u<3;u++){const i=kis(Math.round(Y)+v,0,h-1)*w+kis(Math.round(X)+u,0,w-1);l0+=L[i];a0+=A[i];b0+=B[i];N++}l0/=N;a0/=N;b0/=N;
-  const G=F.eg||=egim(),tc=(3+hassas*.17)**2,tl=14+hassas*.75,ust=Math.min(255,Math.round(40+hassas*3.6)),go=new Uint8Array(n),K=Array.from({length:256},()=>[]);
-  const uy=j=>{const da=A[j]-a0,db=B[j]-b0,dl=L[j]-l0;return da*da+db*db<=tc&&dl<tl*.7&&dl>-tl};
+  const G=F.eg||=egim(),tc=(3+hassas*.17)**2,tl=14+hassas*.75,/* gölge oransaldır: koyu bir kıvrıma tıklanınca siyah fona inmesin; önceden seçilen kumaş da sınır koyar */ta=Math.max(l0-Math.min(tl,l0*.5),kumasL()-tl),ust=Math.min(255,Math.round(40+hassas*3.6)),go=new Uint8Array(n),K=Array.from({length:256},()=>[]);
+  const uy=j=>{const da=A[j]-a0,db=B[j]-b0,dl=L[j]-l0;return da*da+db*db<=tc&&dl<tl*.7&&L[j]>ta};
   const fo=F.fo||=fonBul(G);go[s]=1;K[0].push(s);for(let i=0;i<n;i++)if(et[i]===etkin){if(!go[i]){go[i]=1;K[0].push(i)}}else if(fo[i]&&!go[i]){go[i]=2;K[0].push(i)}
   const fon=i=>{if(!go[i]&&!et[i]){go[i]=2;K[G[i]].push(i)}};for(let x=0;x<w;x++)fon(x);for(let y=0;y<h*.6;y++){fon(y*w);fon(y*w+w-1)}
   for(let t=0;t<256;t++){const q=K[t];while(q.length){const i=q.pop(),k=go[i],x=i%w;for(let z=0;z<4;z++){const j=z===0?(x?i-1:-1):z===1?(x<w-1?i+1:-1):z===2?i-w:i+w;if(j<0||j>=n||go[j]||k===1&&(G[j]>ust||!uy(j)))continue;go[j]=k;const g=k===2?Math.min(255,G[j]+45):G[j];(g<=t?q:K[g]).push(j)}}}
@@ -47,7 +47,7 @@ export function ac(kutu,olay={}){
   for(let t=0;t<4;t++){const e=[];for(let i=0;i<n;i++)if(!go[i]||go[i]===2&&!fo[i]){const x=i%w;if((x&&go[i-1]===1||x<w-1&&go[i+1]===1||i>=w&&go[i-w]===1||i<n-w&&go[i+w]===1)&&L[i]>l0-14&&(A[i]-a0)**2+(B[i]-b0)**2<tc*.6)e.push(i)}for(const i of e)go[i]=1}
   for(let i=0;i<n;i++)if(go[i]!==1)go[i]=0;
   // kapama (dikiş ve ince gölge çizgileri dolsun), sonra küçük delikler
-  const r=Math.max(2,Math.round(w/450));gen(go,w,h,r,1);gen(go,w,h,r,0);delik(go,w,h,w*h*.0012);{const y=bulan(Float32Array.from(go),w,h,1);for(let i=0;i<n;i++)go[i]=y[i]>.5?1:0}
+  const r=Math.max(2,Math.round(w/450));gen(go,w,h,r,1);gen(go,w,h,r,0);delik(go,w,h,w*h*.0012,q=>{let k=0;for(const i of q)k+=L[i];return k/q.length>ta});{const y=bulan(Float32Array.from(go),w,h,1);for(let i=0;i<n;i++)go[i]=y[i]>.5?1:0}
   let son=0;for(let i=0;i<go.length;i++)if(go[i]&&(!et[i]||et[i]===etkin)){et[i]=etkin;son++}
   bitti(son)}
  // düz stüdyo fonu: rengi dört köşeden tahmin edilir, kenardan başlayıp o renkte kalan ve belirgin kenara çarpmayan yerler
@@ -58,10 +58,11 @@ export function ac(kutu,olay={}){
   // dar aralıklardan kıyafetin içine sızmasın: önce daraltılmış alanda ilerler, sonra geri genişler
   const dar=uy.slice();gen(dar,w,h,r,0);let a=0,z=0;const it=i=>{if(!o[i]&&dar[i]){o[i]=1;q[z++]=i}};for(let x=0;x<w;x++){it(x);it(n-w+x)}for(let y=0;y<h;y++){it(y*w);it(y*w+w-1)}
   while(a<z){const i=q[a++],x=i%w;if(x)it(i-1);if(x<w-1)it(i+1);if(i>=w)it(i-w);if(i<n-w)it(i+w)}gen(o,w,h,r,1);for(let i=0;i<n;i++)o[i]&=uy[i];return o}
+ const kumasL=()=>{const{et,lab:[L]}=F;let k=0,n=0;for(let i=0;i<et.length;i+=7)if(et[i]){k+=L[i];n++}return n?k/n:0};
  // kenar belirginliği, 0-255 (renk farkı açıklık farkından ağır sayılır)
  function egim(){const{w,h}=F,lab=F.lab.map(a=>bulan(a,w,h,1)),o=new Uint8Array(w*h),k=[1,1.7,1.7];for(let y=0;y<h;y++)for(let x=0;x<w;x++){let q=0;const l=y*w+Math.max(0,x-1),r=y*w+Math.min(w-1,x+1),u=Math.max(0,y-1)*w+x,a=Math.min(h-1,y+1)*w+x;for(let c=0;c<3;c++){const e=(lab[c][r]-lab[c][l])*k[c],f=(lab[c][a]-lab[c][u])*k[c];q+=e*e+f*f}o[y*w+x]=Math.min(255,Math.sqrt(q)*22)}return o}
  function gen(m,w,h,r,v){const d=new Uint8Array(m.length);for(const yat of[1,0]){d.set(m);const N=yat?h:w,M=yat?w:h,a=yat?1:w,b=yat?w:1;for(let j=0;j<N;j++){let s=-1e9;for(let i=0;i<M;i++){const k=j*b+i*a;if(d[k]===v)s=i;else if(i-s<=r)m[k]=v}s=1e9;for(let i=M-1;i>=0;i--){const k=j*b+i*a;if(d[k]===v)s=i;else if(s-i<=r)m[k]=v}}}}
- function delik(m,w,h,en){const g=new Uint8Array(m.length),q=new Int32Array(m.length);for(let s=0;s<m.length;s++){if(m[s]||g[s])continue;let a=0,z=0,ke=false;q[z++]=s;g[s]=1;while(a<z){const i=q[a++],x=i%w;if(!x||x===w-1||i<w||i>=w*(h-1))ke=true;for(const j of[x?i-1:-1,x<w-1?i+1:-1,i-w,i+w])if(j>=0&&j<m.length&&!m[j]&&!g[j]){g[j]=1;q[z++]=j}}if(!ke&&z<en)for(let i=0;i<z;i++)m[q[i]]=1}}
+ function delik(m,w,h,en,olur){const g=new Uint8Array(m.length),q=new Int32Array(m.length);for(let s=0;s<m.length;s++){if(m[s]||g[s])continue;let a=0,z=0,ke=false;q[z++]=s;g[s]=1;while(a<z){const i=q[a++],x=i%w;if(!x||x===w-1||i<w||i>=w*(h-1))ke=true;for(const j of[x?i-1:-1,x<w-1?i+1:-1,i-w,i+w])if(j>=0&&j<m.length&&!m[j]&&!g[j]){g[j]=1;q[z++]=j}}/* koldaki aralıktan görünen fon delik sayılmaz */if(!ke&&z<en&&olur(q.subarray(0,z)))for(let i=0;i<z;i++)m[q[i]]=1}}
  // ilk seçimden sonra ölçü çizgisi kıyafetin üstünden altına konur
  function bitti(n){if(!F.olc.el&&!F.olc.ok){const e=sinir(1);if(e){F.olc.y1=e[1];F.olc.y2=e[3];F.olc.x1=F.olc.x2=(e[0]+e[2])/2}}coz();ornekle();olay.degisti?.(n)}
  function sinir(p){const{w,h,et}=F;let a=w,b=h,c=-1,d=-1;for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(p?et[y*w+x]===p:et[y*w+x]){if(x<a)a=x;if(x>c)c=x;if(y<b)b=y;d=y}return c<0?null:[a,b,c,d]}
