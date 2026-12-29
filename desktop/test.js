@@ -37,7 +37,10 @@ const giris=async(g,u)=>{await g.fill('#lu',u);await g.fill('#lp','12345678');aw
   try{await c({t:'kur',m,n:1});const q=await c({t:'s',d:d.slice().buffer,w,h,e:7,n:2}),b=await createImageBitmap(new Blob([q.r])),x=new OffscreenCanvas(w,h).getContext('2d');x.drawImage(b,0,0);const g1=x.getImageData(0,0,w,h).data,y=await c({t:'a',d:q.r,n:3}),g2=new Uint8Array(y.r);let f=0;for(let i=0;i<d.length;i++)f=Math.max(f,Math.abs(d[i]-g1[i]),Math.abs(d[i]-g2[i]));return'fark '+f+', '+q.r.byteLength+' bayt'}catch(e){return String(e)}});ok('JPEG XL kayıpsız sıkıştırıp açıyor',/^fark 0,/.test(r),r)}
  {await g.click('#gya');const t0=Date.now();await g.waitForFunction(()=>document.getElementById('gyb').hidden||/açılamadı|Kapatıp/.test(document.getElementById('gyb').textContent),null,{timeout:120000}).catch(()=>{});await bek(2500);
   const r=await g.evaluate(()=>{const c=document.querySelector('#gyk canvas');if(!c)return'manken yok: '+document.getElementById('gyb').textContent;const k=new OffscreenCanvas(60,60),x=k.getContext('2d');x.drawImage(c,0,0,60,60);const d=x.getImageData(0,0,60,60).data;let n=0;for(let i=3;i<d.length;i+=4)n+=d[i]>200;return'dolu '+n+', '+document.getElementById('gyr').textContent});
-  ok('giydirme açıldı',/^dolu [1-9]/.test(r)&&/Rapor/.test(r),r+' '+(Date.now()-t0)+' ms');if(process.env.EKRAN)await g.screenshot({path:process.env.EKRAN+'.giy.png'});await g.click('#gyx')}
+  // GitHub'ın Intel Mac makinelerinde WebGL yok (boş Electron'da da açılmıyor). Yalnız orada, yalnız WebGL gerçekten yokken 3B çizim yerine kullanıcıya açık uyarı çıktığı denenir. Yusuf 29.12.2026'da onayladı
+  const gl=process.platform!=='darwin'||process.arch!=='x64'||await g.evaluate(()=>!!document.createElement('canvas').getContext('webgl2'));
+  if(gl)ok('giydirme açıldı',/^dolu [1-9]/.test(r)&&/Rapor/.test(r),r+' '+(Date.now()-t0)+' ms');else{console.log('DENENEMEDİ  3B manken: bu makinede WebGL yok');ok('3B açılamayınca uyarı çıkıyor',/Manken açılamadı/.test(r),r)}
+ if(process.env.EKRAN)await g.screenshot({path:process.env.EKRAN+'.giy.png'});await g.click('#gyx')}
  // fotoğraf manken: çizilmiş deneme fotoğrafı (gri fon, beyaz kıyafet) seçilir, desen yalnızca kıyafete basılır, tam boy kaydedilir
  {await g.click('#gya');await g.click('#gym [data-m=foto]');
   // hazır manken: listeden seçilen manken seçili kumaşı ve ölçüsüyle açılır, desen basılır
