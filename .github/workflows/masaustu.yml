@@ -42,7 +42,7 @@ jobs:
           if gh release view "$v" >/dev/null 2>&1; then echo "::notice::$v zaten yayında"; exit 0; fi
           gh release create "$v" cikti/Varyant-Atolyesi-Kurulum-*.exe cikti/*.blockmap cikti/latest.yml --target "$GITHUB_SHA" --title "Varyant Atölyesi $v" --notes "Windows kurulum dosyası (deneme sürümü)."
   mac:
-    runs-on: macos-26
+    runs-on: macos-26-intel
     timeout-minutes: 40
     defaults: { run: { working-directory: desktop, shell: bash } }
     steps:
