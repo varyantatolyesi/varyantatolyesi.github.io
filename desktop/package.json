@@ -1,14 +1,15 @@
 {
   "name": "varyant-atolyesi",
   "productName": "Varyant Atölyesi",
-  "version": "1.8.1",
+  "version": "1.9.0",
   "description": "Desen varyant programı",
   "author": "Varyant Atölyesi",
   "private": true,
   "main": "main.js",
   "scripts": {
     "www": "node www.js",
-    "dist": "node www.js && electron-builder --win nsis --x64 --publish never"
+    "dist": "node www.js && electron-builder --win nsis --x64 --publish never",
+    "dist:mac": "node www.js && electron-builder --mac dmg --universal --publish never -c.productName=\"Varyant Atolyesi\""
   },
   "dependencies": {
     "electron-updater": "6.8.11"
@@ -65,6 +66,31 @@
         "tr_TR"
       ],
       "deleteAppDataOnUninstall": false
+    },
+    "mac": {
+      "icon": "kaynak/icon.png",
+      "category": "public.app-category.graphics-design",
+      "artifactName": "Varyant-Atolyesi-Mac-${version}.${ext}",
+      "electronLanguages": [
+        "tr",
+        "en"
+      ],
+      "identity": "-",
+      "hardenedRuntime": false,
+      "gatekeeperAssess": false,
+      "extendInfo": {
+        "LSHasLocalizedDisplayName": true
+      },
+      "extraResources": [
+        {
+          "from": "kaynak/mac",
+          "to": "."
+        }
+      ]
+    },
+    "dmg": {
+      "title": "Varyant Atölyesi ${version}",
+      "backgroundColor": "#ffffff"
     }
   }
 }
