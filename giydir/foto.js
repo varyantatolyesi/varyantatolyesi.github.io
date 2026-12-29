@@ -63,7 +63,7 @@ export function ac(kutu,olay={}){
  function gen(m,w,h,r,v){const d=new Uint8Array(m.length);for(const yat of[1,0]){d.set(m);const N=yat?h:w,M=yat?w:h,a=yat?1:w,b=yat?w:1;for(let j=0;j<N;j++){let s=-1e9;for(let i=0;i<M;i++){const k=j*b+i*a;if(d[k]===v)s=i;else if(i-s<=r)m[k]=v}s=1e9;for(let i=M-1;i>=0;i--){const k=j*b+i*a;if(d[k]===v)s=i;else if(s-i<=r)m[k]=v}}}}
  function delik(m,w,h,en){const g=new Uint8Array(m.length),q=new Int32Array(m.length);for(let s=0;s<m.length;s++){if(m[s]||g[s])continue;let a=0,z=0,ke=false;q[z++]=s;g[s]=1;while(a<z){const i=q[a++],x=i%w;if(!x||x===w-1||i<w||i>=w*(h-1))ke=true;for(const j of[x?i-1:-1,x<w-1?i+1:-1,i-w,i+w])if(j>=0&&j<m.length&&!m[j]&&!g[j]){g[j]=1;q[z++]=j}}if(!ke&&z<en)for(let i=0;i<z;i++)m[q[i]]=1}}
  // ilk seçimden sonra ölçü çizgisi kıyafetin üstünden altına konur
- function bitti(n){if(!F.olc.el&&!F.olc.ok){const e=sinir(etkin);if(e){F.olc.y1=e[1];F.olc.y2=e[3];F.olc.x1=F.olc.x2=(e[0]+e[2])/2}}coz();ornekle();olay.degisti?.(n)}
+ function bitti(n){if(!F.olc.el&&!F.olc.ok){const e=sinir(1);if(e){F.olc.y1=e[1];F.olc.y2=e[3];F.olc.x1=F.olc.x2=(e[0]+e[2])/2}}coz();ornekle();olay.degisti?.(n)}
  function sinir(p){const{w,h,et}=F;let a=w,b=h,c=-1,d=-1;for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(p?et[y*w+x]===p:et[y*w+x]){if(x<a)a=x;if(x>c)c=x;if(y<b)b=y;d=y}return c<0?null:[a,b,c,d]}
  // ---- fırça ----
  let kal=null;function boya(x0,y0,x1,y1,sil,ic){const{w,h,lab:[L,A,B],et}=F,r=firca/Z.k,N=Math.max(1,Math.ceil(Math.hypot(x1-x0,y1-y0)/(r*.35)));
