@@ -80,7 +80,8 @@
       "gatekeeperAssess": false
     },
     "dmg": {
-      "title": "Varyant Atölyesi ${version}"
+      "title": "Varyant Atölyesi ${version}",
+      "backgroundColor": "#ffffff"
     }
   }
 }

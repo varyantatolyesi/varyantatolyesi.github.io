@@ -51,6 +51,8 @@ jobs:
         with: { node-version: 22 }
       - run: npm ci
       - run: npm run dist:mac
+        # sertifika gizli değil (yerel imza), PR denemesinde de imzalanır
+        env: { CSC_FOR_PULL_REQUEST: 'true' }
       - uses: actions/upload-artifact@v4
         with: { name: mac, path: "desktop/cikti/*.dmg\ndesktop/cikti/*.blockmap\ndesktop/cikti/latest-mac.yml", if-no-files-found: error }
   mac-dene:
