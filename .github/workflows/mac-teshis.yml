@@ -1,0 +1,20 @@
+name: Mac teşhis (geçici)
+on: { push: { branches: [claude/project-thread-r1wavq], paths: ['.github/workflows/mac-teshis.yml'] } }
+permissions: { contents: read, actions: read }
+jobs:
+  t:
+    runs-on: macos-26-intel
+    timeout-minutes: 8
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: mac, path: c, run-id: 52581704860, github-token: '${{ github.token }}' }
+      - run: |
+          hdiutil attach c/*.dmg -nobrowse -mountpoint /tmp/k >/dev/null; cp -R /tmp/k/*.app /Applications/
+          x="$(ls -d /Applications/Varyant*.app)"; ls "$x/Contents/Frameworks" "$x/Contents/MacOS" | tee >(xxd | grep -i 'c3\|cc' >&2); cat "$x/Contents/Info.plist" | head -60
+          codesign -dvv "$x" 2>&1; codesign -d --entitlements - "$x" 2>&1
+          for a in "" "--no-sandbox" "--in-process-gpu --disable-gpu"; do echo "##### [$a]"; (ELECTRON_ENABLE_LOGGING=1 ELECTRON_ENABLE_STACK_DUMPING=1 VA_TEST=/tmp/v$RANDOM "$x/Contents/MacOS/"* $a 2>&1 & p=$!; sleep 12; kill $p 2>/dev/null; wait $p; echo "cikis $?") | head -60; done
+          sleep 5; for f in $(ls -t ~/Library/Logs/DiagnosticReports/*.ips /Library/Logs/DiagnosticReports/*.ips 2>/dev/null | tr ' ' '?' | head -2); do echo "== $f"; python3 -c "
+          import json,sys
+          s=open(sys.argv[1]).read().split('\n',1)[1];d=json.loads(s);print(d.get('exception'),d.get('termination'),d.get('asi'))
+          t=d['threads'][d.get('faultingThread',0)]
+          for q in t['frames'][:30]:print(d['usedImages'][q['imageIndex']].get('name'),q.get('symbol'),q.get('imageOffset'))" $f; done
