@@ -18,3 +18,5 @@ Chrome veya Edge ile açılmalıdır. Tüm hakları saklıdır.
 `giydir/foto.js`: fotoğraf manken. Beyaz kıyafetli fotoğrafta kumaş seçilir, desen verilen cm ölçüsüne göre kumaşın gölgesi ve kıvrımıyla basılır. Hesap tarayıcıda yapılır, fotoğraf yalnız bu bilgisayarda (IndexedDB `va-foto`) saklanır.
 
 `giydir/hazir.json`: programla gelen yedi hazır manken. Her biri için `hm-<ad>.jpg` fotoğraf, `hm-<ad>-k.jpg` küçük resim, `hm-<ad>.png` kumaş seçimi (parça numarası × 40; ölçüsü fotoğrafın uzun kenarı 1700 piksele inmiş halidir). Fotoğraflar yapay zekâ ile üretildi.
+
+Desen sekmeleri: etkin desenin durumu `index.html` içindeki genel değişkenlerde durur, öteki sekmelerinki `sakla()` ile kenara alınır ve `geri()` ile yüklenir. Desene ait yeni bir değişken eklenirse bu iki listeye de yazılmalıdır, `S` içindekiler kendiliğinden taşınır. Etkin desen hep `#view`, yandaki desen `#view2` içindedir.
