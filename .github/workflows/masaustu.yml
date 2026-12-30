@@ -50,7 +50,16 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm ci
-      - run: npm run dist:mac
+      # paketlerken makine geçici diski bazen bırakmıyor (hdiutil: Resource busy). Disk çıkarılıp paket en çok 3 kez yapılır
+      - name: Paketle
+        run: |
+          for i in 1 2 3; do
+            if npm run dist:mac; then exit 0; fi
+            echo "::warning::Mac paketi $i. denemede yapılamadı"; sleep 20
+            for v in /Volumes/Varyant*; do [ -d "$v" ] && hdiutil detach "$v" -force || true; done
+            rm -rf cikti
+          done
+          exit 1
         # sertifika gizli değil (yerel imza), PR denemesinde de imzalanır
         env: { CSC_FOR_PULL_REQUEST: 'true' }
       - uses: actions/upload-artifact@v4
